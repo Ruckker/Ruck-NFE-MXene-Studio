@@ -70,6 +70,23 @@ nfe-v1.1 table was re-extracted on 2026-09-15 and is the training table of the
 1.1.0 predictor and, since 1.3.0, of the surface generator; the v1.0 table and the 1.0 predictor
 and generator are kept for reproduction.
 
+## JMXDB v1.2 整理版（12,825 唯一单层，124 字段）/ JMXDB v1.2 Curation
+
+在 `nfe-v1.1`（15,206 行，118 字段）基础上，[`data_tools/curate_jmxdb_v1_2.py`](../data_tools/curate_jmxdb_v1_2.py) 进一步完成了四项面向物理严格性与 $\mathrm{E}(3)$ 不变性的升级（汇总见 [`models/metadata/v1_2/jmxdb_v1_2_summary.json`](../models/metadata/v1_2/jmxdb_v1_2_summary.json)）：
+
+1. **$C_{2x}$（$180^\circ$ 翻转）去重**：按无序上下表面（金属、端基、堆垛）与核心 X 归并所有 $180^\circ$ 翻转等价对，每对仅保留 `Total_Energy_eV` 更低的结构，移除 2,381 条物理等价重复，得到 **12,825 条唯一单层**（43 个充分采样金属对 + Zr–Zr 1 条，另有 22 个金属对完全留作未见金属对外推验证）。
+2. **3D 真实结晶学 hollow 位点核验**：直接依据弛豫后的 `.vasp` 三维坐标重判 `Stacking_Top` / `Stacking_Bottom`（$T_{\mathrm{fcc}}$ 位于对侧过渡金属上方，$T_{\mathrm{hcp}}$ 位于核心 C/N 上方），避免早期文件名堆垛标识反向导致的统计误读（`Structure_Name` 与 `File_Path` 保持原字符串以确保与原始文件精确索引）。
+3. **金属涂抹伪带隙归零**：对全部 12,769 个金属单层（`Is_Metal == True`，99.56%）将 `Band_Gap_eV` 置为 `0.0`（保留 56 个半导体单层的 0.283–0.813 eV 带隙）。
+4. **追加 6 项严格 $\mathrm{E}(3)$/翻转不变特征（总计 124 列）**：`ELF_Surface_Max`、`ELF_Surface_Min`、`ELF_Surface_Mean`、`ELF_Surface_AbsDiff`、`Abs_Total_Mag_muB`、`Abs_Vacuum_Asymmetry_eV`。配合 `training/configs/nfe_svnet_v1_2.yaml` 的 `target_schema: v1_2`，10 项回归目标在任意三维旋转、镜像反射与 $180^\circ$ 上下翻转下均严格不变。
+5. **互斥化学组划分**：12,825 条唯一单层分布在 **2,081 个互斥 `Split_Group`** 中，train / validation / test 分别为 **10,297**（1,669 组）/ **1,266**（205 组）/ **1,262**（207 组），标签分布为 high **2,289**（17.8%）、medium **9,994**（77.9%）、low **542**（4.2%）。
+
+```bash
+python data_tools/curate_jmxdb_v1_2.py \
+  --input data/full_v1_1/nfe_dataset.csv \
+  --output data/full_v1_2/JMXDB_12825_v1.2.csv \
+  --structure-root data/full_v1_1
+```
+
 ## 质量门 / Quality gates
 
 硬失败示例：

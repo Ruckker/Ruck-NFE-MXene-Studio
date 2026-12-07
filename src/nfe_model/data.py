@@ -66,6 +66,49 @@ REGRESSION_TARGETS: tuple[TargetSpec, ...] = (
     TargetSpec("Charge_Surface_Total_Fraction", "log10eps"),
 )
 
+# 中文：JMXDB v1.2 严格 E(3) 不变回归目标（10 项）：以 |M|、ELF_Surface_Max 与 ELF_Surface_Min
+#       取代金属伪带隙与依赖上下表面标签的 Top/Bottom ELF，确保 180° 翻转严格不变。
+# English: JMXDB v1.2 strictly E(3)-invariant regression targets (10 items): replaces metallic
+#          pseudo-band-gap and face-labeled Top/Bottom ELF with |M|, ELF_Surface_Max, and
+#          ELF_Surface_Min so every target is invariant under 3D rotation, reflection, and slab flip.
+REGRESSION_TARGETS_V1_2: tuple[TargetSpec, ...] = (
+    TargetSpec("NFE_Pseudo_Score", "identity", True),
+    TargetSpec("NFE_Energy_Relative_EF_eV", "identity", True),
+    TargetSpec("NFE_Atomic_Projection_Total", "identity", True),
+    TargetSpec("NFE_Effective_Mass_Geomean_me", "log1p", True),
+    TargetSpec("Work_Function_Mean_eV", "identity"),
+    TargetSpec("Abs_Total_Mag_muB", "log1p"),
+    TargetSpec("DOS_at_EF_per_Atom", "log1p"),
+    TargetSpec("ELF_Surface_Max", "identity"),
+    TargetSpec("ELF_Surface_Min", "identity"),
+    TargetSpec("Charge_Surface_Total_Fraction", "log10eps"),
+)
+
+
+def get_regression_targets(schema: str = "v1_1") -> tuple[TargetSpec, ...]:
+    """Return regression target specs for 'v1_1' (legacy default) or 'v1_2' (strictly E(3)-invariant)."""
+    normalized = str(schema or "v1_1").strip().lower().replace("-", "_")
+    if normalized in {"v1_1", "v1_0", "1.1", "1.0", "legacy", "default"}:
+        return REGRESSION_TARGETS
+    if normalized in {"v1_2", "1.2", "jmxdb_v1_2", "e3_invariant"}:
+        return REGRESSION_TARGETS_V1_2
+    raise ValueError(f"unknown target_schema: {schema!r}; expected 'v1_1' or 'v1_2'")
+
+
+def target_specs_from_checkpoint(checkpoint: dict[str, Any]) -> tuple[TargetSpec, ...]:
+    """Recover TargetSpec sequence stored inside a predictor checkpoint."""
+    raw = checkpoint.get("target_specs")
+    if isinstance(raw, Sequence) and raw:
+        return tuple(
+            TargetSpec(
+                name=str(item["name"]),
+                transform=str(item.get("transform", "identity")),
+                main=bool(item.get("main", False)),
+            )
+            for item in raw
+        )
+    return REGRESSION_TARGETS
+
 
 # 中文：顶层接口 `transform_target`；先阅读类型标注与调用方再扩展实现。
 # English: Top-level function `transform_target`; review type hints and callers before extending it.
@@ -348,10 +391,14 @@ def structure_to_graph(
 
 # 中文：顶层接口 `row_targets`；先阅读类型标注与调用方再扩展实现。
 # English: Top-level function `row_targets`; review type hints and callers before extending it.
-def row_targets(row: pd.Series) -> tuple[torch.Tensor, torch.Tensor, int]:
+def row_targets(
+    row: pd.Series,
+    *,
+    target_specs: Sequence[TargetSpec] = REGRESSION_TARGETS,
+) -> tuple[torch.Tensor, torch.Tensor, int]:
     values: list[float] = []
     masks: list[bool] = []
-    for spec in REGRESSION_TARGETS:
+    for spec in target_specs:
         value = pd.to_numeric(row.get(spec.name), errors="coerce")
         valid = bool(pd.notna(value) and np.isfinite(float(value)))
         if spec.name == "Work_Function_Mean_eV" and "Work_Function_Reliable" in row:
@@ -400,7 +447,9 @@ def build_cache(
     max_neighbors: int,
     canonicalize: bool = False,
     complete_shells: bool = False,
+    target_schema: str = "v1_1",
 ) -> dict[str, Any]:
+    target_specs = get_regression_targets(target_schema)
     table_path = Path(table_path).resolve()
     root = Path(root).resolve()
     cache_path = Path(cache_path).resolve()
@@ -437,7 +486,7 @@ def build_cache(
                 canonicalize=canonicalize,
                 complete_shells=complete_shells,
             )
-            targets, target_mask, label = row_targets(row)
+            targets, target_mask, label = row_targets(row, target_specs=target_specs)
             graph.update(
                 {
                     "row_index": int(row_index),
@@ -467,7 +516,8 @@ def build_cache(
         "max_neighbors": max_neighbors,
         "canonicalize": bool(canonicalize),
         "complete_shells": bool(complete_shells),
-        "target_specs": [spec.__dict__ for spec in REGRESSION_TARGETS],
+        "target_schema": str(target_schema),
+        "target_specs": [spec.__dict__ for spec in target_specs],
         "records": records,
         "skipped": skipped,
     }
@@ -496,7 +546,9 @@ def load_or_build_cache(
     rebuild: bool = False,
     canonicalize: bool = False,
     complete_shells: bool = False,
+    target_schema: str = "v1_1",
 ) -> dict[str, Any]:
+    expected_specs = [spec.__dict__ for spec in get_regression_targets(target_schema)]
     table_path = Path(table_path).resolve()
     cache_path = Path(cache_path).resolve()
     if cache_path.is_file() and not rebuild:
@@ -508,6 +560,7 @@ def load_or_build_cache(
             and int(cache.get("max_neighbors", -1)) == int(max_neighbors)
             and bool(cache.get("canonicalize", False)) == bool(canonicalize)
             and bool(cache.get("complete_shells", False)) == bool(complete_shells)
+            and cache.get("target_specs") == expected_specs
         )
         if compatible:
             return cache
@@ -519,6 +572,7 @@ def load_or_build_cache(
         max_neighbors=max_neighbors,
         canonicalize=canonicalize,
         complete_shells=complete_shells,
+        target_schema=target_schema,
     )
 
 

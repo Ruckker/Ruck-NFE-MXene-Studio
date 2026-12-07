@@ -1,0 +1,2162 @@
+{
+  "schema": "jmxdb-v1.2",
+  "curation_verification": {
+    "v11_rows": 15206,
+    "v12_unique_rows": 12825,
+    "v12_columns": 124,
+    "removed_c2x_duplicates": 2381,
+    "split_counts": {
+      "train": 10297,
+      "validation": 1266,
+      "test": 1262
+    },
+    "split_group_counts": {
+      "test": 207,
+      "train": 1669,
+      "validation": 205
+    },
+    "cross_split_group_overlap": 0,
+    "vasp_stacking_verified_all": "12825/12825 (100.00% match to true crystallographic T_fcc/T_hcp)"
+  },
+  "overview": {
+    "total_slabs": 12825,
+    "columns": 140,
+    "disjoint_groups": 2081,
+    "sampled_metal_pairs_total": 44,
+    "sampled_metal_pairs_ge2": 43,
+    "max_pair_count": 392,
+    "min_pair_count": 1,
+    "unseen_metal_pairs": 22,
+    "symmetry": {
+      "any_janus_count": 12661,
+      "any_janus_pct": 98.72,
+      "dual_janus_count": 10276,
+      "dual_janus_pct": 80.12,
+      "m_only_janus_count": 1745,
+      "m_only_janus_pct": 13.61,
+      "t_only_janus_count": 640,
+      "t_only_janus_pct": 4.99,
+      "symmetric_count": 164,
+      "symmetric_pct": 1.28
+    },
+    "core_X": {
+      "C_count": 6446,
+      "C_pct": 50.26,
+      "C_high_count": 1238,
+      "C_high_pct": 19.21,
+      "N_count": 6379,
+      "N_pct": 49.74,
+      "N_high_count": 1051,
+      "N_high_pct": 16.48
+    },
+    "metallicity": {
+      "metal_count": 12769,
+      "metal_pct": 99.56,
+      "semiconductor_count": 56,
+      "semiconductor_pct": 0.44
+    },
+    "table_s1": {
+      "train": {
+        "disjoint_groups": 1669,
+        "low": 447,
+        "medium": 8011,
+        "high": 1839,
+        "total": 10297,
+        "low_pct": 4.34,
+        "medium_pct": 77.8,
+        "high_pct": 17.86,
+        "split_share_pct": 80.29
+      },
+      "validation": {
+        "disjoint_groups": 205,
+        "low": 35,
+        "medium": 1023,
+        "high": 208,
+        "total": 1266,
+        "low_pct": 2.76,
+        "medium_pct": 80.81,
+        "high_pct": 16.43,
+        "split_share_pct": 9.87
+      },
+      "test": {
+        "disjoint_groups": 207,
+        "low": 60,
+        "medium": 960,
+        "high": 242,
+        "total": 1262,
+        "low_pct": 4.75,
+        "medium_pct": 76.07,
+        "high_pct": 19.18,
+        "split_share_pct": 9.84
+      },
+      "total": {
+        "disjoint_groups": 2081,
+        "low": 542,
+        "medium": 9994,
+        "high": 2289,
+        "total": 12825,
+        "low_pct": 4.23,
+        "medium_pct": 77.93,
+        "high_pct": 17.85,
+        "split_share_pct": 100.0
+      }
+    },
+    "metal_pair_atlas": {
+      "Cr-Cr": {
+        "count": 180,
+        "high_count": 24,
+        "high_pct": 13.33,
+        "oh_count": 46,
+        "oh_share_pct": 25.56,
+        "oh_cond_high_pct": 52.17
+      },
+      "Cr-Hf": {
+        "count": 276,
+        "high_count": 58,
+        "high_pct": 21.01,
+        "oh_count": 81,
+        "oh_share_pct": 29.35,
+        "oh_cond_high_pct": 70.37
+      },
+      "Cr-Mo": {
+        "count": 328,
+        "high_count": 75,
+        "high_pct": 22.87,
+        "oh_count": 95,
+        "oh_share_pct": 28.96,
+        "oh_cond_high_pct": 78.95
+      },
+      "Cr-Nb": {
+        "count": 392,
+        "high_count": 77,
+        "high_pct": 19.64,
+        "oh_count": 104,
+        "oh_share_pct": 26.53,
+        "oh_cond_high_pct": 74.04
+      },
+      "Cr-Sc": {
+        "count": 372,
+        "high_count": 79,
+        "high_pct": 21.24,
+        "oh_count": 103,
+        "oh_share_pct": 27.69,
+        "oh_cond_high_pct": 76.7
+      },
+      "Cr-Ta": {
+        "count": 384,
+        "high_count": 72,
+        "high_pct": 18.75,
+        "oh_count": 103,
+        "oh_share_pct": 26.82,
+        "oh_cond_high_pct": 69.9
+      },
+      "Cr-Ti": {
+        "count": 364,
+        "high_count": 78,
+        "high_pct": 21.43,
+        "oh_count": 98,
+        "oh_share_pct": 26.92,
+        "oh_cond_high_pct": 79.59
+      },
+      "Cr-V": {
+        "count": 341,
+        "high_count": 67,
+        "high_pct": 19.65,
+        "oh_count": 93,
+        "oh_share_pct": 27.27,
+        "oh_cond_high_pct": 72.04
+      },
+      "Cr-W": {
+        "count": 340,
+        "high_count": 56,
+        "high_pct": 16.47,
+        "oh_count": 85,
+        "oh_share_pct": 25.0,
+        "oh_cond_high_pct": 65.88
+      },
+      "Cr-Y": {
+        "count": 40,
+        "high_count": 6,
+        "high_pct": 15.0,
+        "oh_count": 7,
+        "oh_share_pct": 17.5,
+        "oh_cond_high_pct": 85.71
+      },
+      "Hf-Nb": {
+        "count": 379,
+        "high_count": 61,
+        "high_pct": 16.09,
+        "oh_count": 99,
+        "oh_share_pct": 26.12,
+        "oh_cond_high_pct": 61.62
+      },
+      "Hf-Sc": {
+        "count": 203,
+        "high_count": 43,
+        "high_pct": 21.18,
+        "oh_count": 45,
+        "oh_share_pct": 22.17,
+        "oh_cond_high_pct": 95.56
+      },
+      "Hf-Ta": {
+        "count": 378,
+        "high_count": 64,
+        "high_pct": 16.93,
+        "oh_count": 102,
+        "oh_share_pct": 26.98,
+        "oh_cond_high_pct": 61.76
+      },
+      "Hf-W": {
+        "count": 24,
+        "high_count": 3,
+        "high_pct": 12.5,
+        "oh_count": 4,
+        "oh_share_pct": 16.67,
+        "oh_cond_high_pct": 75.0
+      },
+      "Mo-Nb": {
+        "count": 386,
+        "high_count": 56,
+        "high_pct": 14.51,
+        "oh_count": 102,
+        "oh_share_pct": 26.42,
+        "oh_cond_high_pct": 54.9
+      },
+      "Mo-Sc": {
+        "count": 37,
+        "high_count": 6,
+        "high_pct": 16.22,
+        "oh_count": 8,
+        "oh_share_pct": 21.62,
+        "oh_cond_high_pct": 75.0
+      },
+      "Mo-Ta": {
+        "count": 392,
+        "high_count": 52,
+        "high_pct": 13.27,
+        "oh_count": 104,
+        "oh_share_pct": 26.53,
+        "oh_cond_high_pct": 50.0
+      },
+      "Mo-Ti": {
+        "count": 379,
+        "high_count": 76,
+        "high_pct": 20.05,
+        "oh_count": 104,
+        "oh_share_pct": 27.44,
+        "oh_cond_high_pct": 73.08
+      },
+      "Mo-V": {
+        "count": 368,
+        "high_count": 65,
+        "high_pct": 17.66,
+        "oh_count": 102,
+        "oh_share_pct": 27.72,
+        "oh_cond_high_pct": 63.73
+      },
+      "Mo-W": {
+        "count": 381,
+        "high_count": 37,
+        "high_pct": 9.71,
+        "oh_count": 101,
+        "oh_share_pct": 26.51,
+        "oh_cond_high_pct": 36.63
+      },
+      "Mo-Y": {
+        "count": 378,
+        "high_count": 62,
+        "high_pct": 16.4,
+        "oh_count": 99,
+        "oh_share_pct": 26.19,
+        "oh_cond_high_pct": 62.63
+      },
+      "Mo-Zr": {
+        "count": 387,
+        "high_count": 66,
+        "high_pct": 17.05,
+        "oh_count": 104,
+        "oh_share_pct": 26.87,
+        "oh_cond_high_pct": 63.46
+      },
+      "Nb-Nb": {
+        "count": 209,
+        "high_count": 42,
+        "high_pct": 20.1,
+        "oh_count": 53,
+        "oh_share_pct": 25.36,
+        "oh_cond_high_pct": 79.25
+      },
+      "Nb-Sc": {
+        "count": 385,
+        "high_count": 64,
+        "high_pct": 16.62,
+        "oh_count": 104,
+        "oh_share_pct": 27.01,
+        "oh_cond_high_pct": 61.54
+      },
+      "Nb-Ta": {
+        "count": 392,
+        "high_count": 76,
+        "high_pct": 19.39,
+        "oh_count": 104,
+        "oh_share_pct": 26.53,
+        "oh_cond_high_pct": 73.08
+      },
+      "Nb-Ti": {
+        "count": 43,
+        "high_count": 3,
+        "high_pct": 6.98,
+        "oh_count": 4,
+        "oh_share_pct": 9.3,
+        "oh_cond_high_pct": 75.0
+      },
+      "Nb-V": {
+        "count": 383,
+        "high_count": 77,
+        "high_pct": 20.1,
+        "oh_count": 104,
+        "oh_share_pct": 27.15,
+        "oh_cond_high_pct": 74.04
+      },
+      "Nb-W": {
+        "count": 82,
+        "high_count": 9,
+        "high_pct": 10.98,
+        "oh_count": 12,
+        "oh_share_pct": 14.63,
+        "oh_cond_high_pct": 75.0
+      },
+      "Sc-Ta": {
+        "count": 387,
+        "high_count": 68,
+        "high_pct": 17.57,
+        "oh_count": 104,
+        "oh_share_pct": 26.87,
+        "oh_cond_high_pct": 64.42
+      },
+      "Sc-V": {
+        "count": 389,
+        "high_count": 69,
+        "high_pct": 17.74,
+        "oh_count": 104,
+        "oh_share_pct": 26.74,
+        "oh_cond_high_pct": 66.35
+      },
+      "Sc-Y": {
+        "count": 230,
+        "high_count": 55,
+        "high_pct": 23.91,
+        "oh_count": 64,
+        "oh_share_pct": 27.83,
+        "oh_cond_high_pct": 84.38
+      },
+      "Sc-Zr": {
+        "count": 372,
+        "high_count": 88,
+        "high_pct": 23.66,
+        "oh_count": 99,
+        "oh_share_pct": 26.61,
+        "oh_cond_high_pct": 88.89
+      },
+      "Ta-Ta": {
+        "count": 209,
+        "high_count": 29,
+        "high_pct": 13.88,
+        "oh_count": 54,
+        "oh_share_pct": 25.84,
+        "oh_cond_high_pct": 53.7
+      },
+      "Ta-Ti": {
+        "count": 390,
+        "high_count": 72,
+        "high_pct": 18.46,
+        "oh_count": 104,
+        "oh_share_pct": 26.67,
+        "oh_cond_high_pct": 68.27
+      },
+      "Ta-V": {
+        "count": 392,
+        "high_count": 70,
+        "high_pct": 17.86,
+        "oh_count": 104,
+        "oh_share_pct": 26.53,
+        "oh_cond_high_pct": 67.31
+      },
+      "Ta-W": {
+        "count": 322,
+        "high_count": 41,
+        "high_pct": 12.73,
+        "oh_count": 86,
+        "oh_share_pct": 26.71,
+        "oh_cond_high_pct": 47.67
+      },
+      "Ti-V": {
+        "count": 390,
+        "high_count": 70,
+        "high_pct": 17.95,
+        "oh_count": 104,
+        "oh_share_pct": 26.67,
+        "oh_cond_high_pct": 67.31
+      },
+      "Ti-Y": {
+        "count": 128,
+        "high_count": 37,
+        "high_pct": 28.91,
+        "oh_count": 39,
+        "oh_share_pct": 30.47,
+        "oh_cond_high_pct": 94.87
+      },
+      "Ti-Zr": {
+        "count": 131,
+        "high_count": 24,
+        "high_pct": 18.32,
+        "oh_count": 40,
+        "oh_share_pct": 30.53,
+        "oh_cond_high_pct": 60.0
+      },
+      "V-V": {
+        "count": 205,
+        "high_count": 30,
+        "high_pct": 14.63,
+        "oh_count": 54,
+        "oh_share_pct": 26.34,
+        "oh_cond_high_pct": 55.56
+      },
+      "V-W": {
+        "count": 370,
+        "high_count": 49,
+        "high_pct": 13.24,
+        "oh_count": 103,
+        "oh_share_pct": 27.84,
+        "oh_cond_high_pct": 47.57
+      },
+      "V-Y": {
+        "count": 346,
+        "high_count": 59,
+        "high_pct": 17.05,
+        "oh_count": 97,
+        "oh_share_pct": 28.03,
+        "oh_cond_high_pct": 60.82
+      },
+      "V-Zr": {
+        "count": 360,
+        "high_count": 74,
+        "high_pct": 20.56,
+        "oh_count": 99,
+        "oh_share_pct": 27.5,
+        "oh_cond_high_pct": 74.75
+      },
+      "Zr-Zr": {
+        "count": 1,
+        "high_count": 0,
+        "high_pct": 0.0,
+        "oh_count": 0,
+        "oh_share_pct": 0.0,
+        "oh_cond_high_pct": null
+      }
+    }
+  },
+  "tiers": {
+    "high": {
+      "count": 2289,
+      "share_pct": 17.85,
+      "Pb_lt_0p45_count": 2277,
+      "Pb_lt_0p45_pct": 99.48,
+      "Pb_median": 0.19,
+      "Pb_iqr": [
+        0.168,
+        0.225
+      ],
+      "abs_dE_le_1_count": 2289,
+      "abs_dE_le_1_pct": 100.0,
+      "all_high_dE_median_eV": -0.0241,
+      "all_high_dE_iqr_eV": [
+        -0.1298,
+        0.1369
+      ],
+      "occupied_dE_le_0": {
+        "count": 1290,
+        "pct": 56.36,
+        "dE_median_eV": -0.1153,
+        "dE_iqr_eV": [
+          -0.1965,
+          -0.0556
+        ]
+      },
+      "unoccupied_0_to_1": {
+        "count": 999,
+        "pct": 43.64,
+        "dE_median_eV": 0.1882,
+        "dE_iqr_eV": [
+          0.0528,
+          0.3642
+        ]
+      },
+      "count_dE_gt_1": 0,
+      "count_dE_lt_m1": 0
+    },
+    "medium": {
+      "count": 9994,
+      "share_pct": 77.93,
+      "high_lying_unocc_vac_dE_gt_1_and_Pb_lt_0p45": {
+        "count": 3513,
+        "pct": 35.15
+      },
+      "atom_localized_Pb_ge_0p45": {
+        "count": 6388,
+        "pct": 63.92
+      },
+      "borderline_dE_le_1_and_Pb_lt_0p45": {
+        "count": 93,
+        "pct": 0.93
+      },
+      "mutually_exclusive_sum_check": 9994,
+      "Pb_ge_0p65_count": 5591,
+      "Pb_ge_0p65_pct": 55.94,
+      "dE_gt_1_and_score_ge_0p70_count": 1236,
+      "dE_gt_1_any_Pb_count": 4239
+    },
+    "low": {
+      "count": 542,
+      "share_pct": 4.23,
+      "oh_count": 0,
+      "oh_pct": 0.0,
+      "vacuum_state_Pb_lt_0p45_count": 0,
+      "vacuum_state_Pb_lt_0p45_pct": 0.0,
+      "Pb_ge_0p65_count": 464,
+      "Pb_ge_0p65_pct": 85.61,
+      "Pb_median": 0.779,
+      "dE_median_eV": 1.5701,
+      "score_median": 0.4584
+    }
+  },
+  "terminations_and_electrostatics": {
+    "OH_OH": {
+      "count": 275,
+      "high_count": 231,
+      "high_pct": 84.0,
+      "share_of_all_high_pct": 10.09,
+      "occupied_among_high_pct": 67.1,
+      "wf_mean_all_median_eV": 2.132,
+      "wf_mean_flat_vacuum_median_eV": 2.066,
+      "flat_vacuum_count": 130,
+      "flat_vacuum_pct": 47.27,
+      "abs_dV_vac_median_eV": 0.213,
+      "elf_mean_median": 0.0488
+    },
+    "OH_T": {
+      "count": 3150,
+      "high_count": 2053,
+      "high_pct": 65.17,
+      "share_of_all_high_pct": 89.69,
+      "area_F_to_I_expansion_pct": 17.39,
+      "by_counter_face": {
+        "OH/F": {
+          "count": 542,
+          "high_count": 393,
+          "high_pct": 72.51,
+          "occupied_among_high_count": 243,
+          "occupied_among_high_pct": 61.83,
+          "area_median_A2": 8.0562,
+          "wf_oh_uncomp_median_eV": 2.592,
+          "wf_other_uncomp_median_eV": 4.239,
+          "abs_dV_vac_uncomp_median_eV": 1.572,
+          "wf_reliable_count": 1,
+          "wf_reliable_pct": 0.18,
+          "elf_oh_median": 0.0217,
+          "elf_other_median": 0.0012,
+          "elf_other_to_oh_ratio": 0.06
+        },
+        "OH/Cl": {
+          "count": 529,
+          "high_count": 369,
+          "high_pct": 69.75,
+          "occupied_among_high_count": 216,
+          "occupied_among_high_pct": 58.54,
+          "area_median_A2": 8.5567,
+          "wf_oh_uncomp_median_eV": 2.423,
+          "wf_other_uncomp_median_eV": 3.786,
+          "abs_dV_vac_uncomp_median_eV": 1.345,
+          "wf_reliable_count": 1,
+          "wf_reliable_pct": 0.19,
+          "elf_oh_median": 0.0158,
+          "elf_other_median": 0.0089,
+          "elf_other_to_oh_ratio": 0.56
+        },
+        "OH/Br": {
+          "count": 541,
+          "high_count": 353,
+          "high_pct": 65.25,
+          "occupied_among_high_count": 204,
+          "occupied_among_high_pct": 57.79,
+          "area_median_A2": 8.926,
+          "wf_oh_uncomp_median_eV": 2.339,
+          "wf_other_uncomp_median_eV": 3.521,
+          "abs_dV_vac_uncomp_median_eV": 1.153,
+          "wf_reliable_count": 3,
+          "wf_reliable_pct": 0.55,
+          "elf_oh_median": 0.0126,
+          "elf_other_median": 0.0133,
+          "elf_other_to_oh_ratio": 1.05
+        },
+        "OH/I": {
+          "count": 488,
+          "high_count": 240,
+          "high_pct": 49.18,
+          "occupied_among_high_count": 137,
+          "occupied_among_high_pct": 57.08,
+          "area_median_A2": 9.4571,
+          "wf_oh_uncomp_median_eV": 2.218,
+          "wf_other_uncomp_median_eV": 3.066,
+          "abs_dV_vac_uncomp_median_eV": 0.85,
+          "wf_reliable_count": 7,
+          "wf_reliable_pct": 1.43,
+          "elf_oh_median": 0.0072,
+          "elf_other_median": 0.024,
+          "elf_other_to_oh_ratio": 3.35
+        },
+        "OH/S": {
+          "count": 526,
+          "high_count": 350,
+          "high_pct": 66.54,
+          "occupied_among_high_count": 164,
+          "occupied_among_high_pct": 46.86,
+          "area_median_A2": 8.45,
+          "wf_oh_uncomp_median_eV": 2.632,
+          "wf_other_uncomp_median_eV": 4.677,
+          "abs_dV_vac_uncomp_median_eV": 1.996,
+          "wf_reliable_count": 0,
+          "wf_reliable_pct": 0.0,
+          "elf_oh_median": 0.0063,
+          "elf_other_median": 0.0199,
+          "elf_other_to_oh_ratio": 3.15
+        },
+        "OH/Se": {
+          "count": 524,
+          "high_count": 348,
+          "high_pct": 66.41,
+          "occupied_among_high_count": 171,
+          "occupied_among_high_pct": 49.14,
+          "area_median_A2": 8.5354,
+          "wf_oh_uncomp_median_eV": 2.491,
+          "wf_other_uncomp_median_eV": 4.14,
+          "abs_dV_vac_uncomp_median_eV": 1.576,
+          "wf_reliable_count": 0,
+          "wf_reliable_pct": 0.0,
+          "elf_oh_median": 0.0099,
+          "elf_other_median": 0.0236,
+          "elf_other_to_oh_ratio": 2.4
+        }
+      }
+    },
+    "non_OH": {
+      "count": 9400,
+      "high_count": 5,
+      "high_pct": 0.0532,
+      "abs_dV_vac_median_eV": 0.501,
+      "high_outliers": [
+        {
+          "Structure_Name": "Ta-Sc-N-F-Se-T_fcc-T_hcp",
+          "Stacking_Top": "T_hcp",
+          "Stacking_Bottom": "T_fcc",
+          "NFE_Pseudo_Score": 0.7556,
+          "NFE_Atomic_Projection_Total": 0.435,
+          "NFE_Energy_Relative_EF_eV": 0.0225,
+          "Suggested_Split": "train"
+        },
+        {
+          "Structure_Name": "Ta-Hf-N-F-S-T_fcc-T_fcc",
+          "Stacking_Top": "T_hcp",
+          "Stacking_Bottom": "T_hcp",
+          "NFE_Pseudo_Score": 0.7425,
+          "NFE_Atomic_Projection_Total": 0.441,
+          "NFE_Energy_Relative_EF_eV": 0.028,
+          "Suggested_Split": "train"
+        },
+        {
+          "Structure_Name": "Cr-Hf-N-I-F-T_fcc-T_fcc",
+          "Stacking_Top": "T_hcp",
+          "Stacking_Bottom": "T_hcp",
+          "NFE_Pseudo_Score": 0.7172,
+          "NFE_Atomic_Projection_Total": 0.457,
+          "NFE_Energy_Relative_EF_eV": 0.289,
+          "Suggested_Split": "train"
+        },
+        {
+          "Structure_Name": "Sc-Y-C-S-I-T_hcp-T_hcp",
+          "Stacking_Top": "T_fcc",
+          "Stacking_Bottom": "T_fcc",
+          "NFE_Pseudo_Score": 0.7103,
+          "NFE_Atomic_Projection_Total": 0.535,
+          "NFE_Energy_Relative_EF_eV": 0.0166,
+          "Suggested_Split": "train"
+        },
+        {
+          "Structure_Name": "Ta-Ti-N-F-Br-T_fcc-T_hcp",
+          "Stacking_Top": "T_hcp",
+          "Stacking_Bottom": "T_fcc",
+          "NFE_Pseudo_Score": 0.701,
+          "NFE_Atomic_Projection_Total": 0.434,
+          "NFE_Energy_Relative_EF_eV": 0.2662,
+          "Suggested_Split": "train"
+        }
+      ]
+    },
+    "flat_vacuum_reliable": {
+      "all_db_count": 2531,
+      "all_db_pct": 19.73,
+      "all_db_unreliable_pct": 80.27,
+      "by_split": {
+        "train": {
+          "reliable_count": 2014,
+          "split_total": 10297,
+          "reliable_pct": 19.56
+        },
+        "validation": {
+          "reliable_count": 271,
+          "split_total": 1266,
+          "reliable_pct": 21.41
+        },
+        "test": {
+          "reliable_count": 246,
+          "split_total": 1262,
+          "reliable_pct": 19.49
+        }
+      },
+      "test_subset_composition": {
+        "n_test_reliable": 246,
+        "n_test_total": 1262,
+        "pct_of_test": 19.49,
+        "unreliable_pct_of_test": 80.51,
+        "non_OH_count": 234,
+        "non_OH_pct": 95.12,
+        "OH_OH_count": 10,
+        "OH_OH_pct": 4.07,
+        "OH_T_count": 2,
+        "OH_T_pct": 0.81,
+        "high_NFE_count": 6,
+        "high_NFE_pct": 2.44,
+        "max_abs_dV_vac_eV": 0.2483,
+        "median_abs_dV_vac_eV": 0.1057
+      }
+    }
+  },
+  "stacking_polymorphism": {
+    "total_c2x_canonical_compositions": 3401,
+    "single_stacking_compositions": 47,
+    "multi_stacking_all": {
+      "count": 3354,
+      "any_flip_count": 947,
+      "any_flip_pct": 28.23,
+      "hi_med_flip_count": 575,
+      "hi_med_flip_pct": 17.14,
+      "med_lo_flip_count": 372,
+      "med_lo_flip_pct": 11.09,
+      "median_span_all": 0.0899,
+      "q90_span_all": 0.1753,
+      "median_span_hi_med_flips": 0.1133
+    },
+    "multi_stacking_same_class_pct": 71.77,
+    "multi_stacking_OH_bearing": {
+      "count": 881,
+      "any_flip_count": 570,
+      "any_flip_pct": 64.7,
+      "hi_med_flip_count": 570,
+      "hi_med_flip_pct": 64.7,
+      "med_lo_flip_count": 0,
+      "med_lo_flip_pct": 0.0,
+      "median_span_all": 0.0972,
+      "q90_span_all": 0.1869,
+      "median_span_hi_med_flips": 0.1138
+    },
+    "multi_stacking_OH_T": {
+      "count": 809,
+      "any_flip_count": 536,
+      "any_flip_pct": 66.25,
+      "hi_med_flip_count": 536,
+      "hi_med_flip_pct": 66.25,
+      "med_lo_flip_count": 0,
+      "med_lo_flip_pct": 0.0,
+      "median_span_all": 0.1004,
+      "q90_span_all": 0.19,
+      "median_span_hi_med_flips": 0.1172
+    },
+    "multi_stacking_OH_OH": {
+      "count": 72,
+      "any_flip_count": 34,
+      "any_flip_pct": 47.22,
+      "hi_med_flip_count": 34,
+      "hi_med_flip_pct": 47.22,
+      "med_lo_flip_count": 0,
+      "med_lo_flip_pct": 0.0,
+      "median_span_all": 0.0716,
+      "q90_span_all": 0.1157,
+      "median_span_hi_med_flips": 0.0886
+    },
+    "multi_stacking_OH_T_by_counter": {
+      "OH/F": {
+        "count": 137,
+        "any_flip_count": 87,
+        "any_flip_pct": 63.5,
+        "hi_med_flip_count": 87,
+        "hi_med_flip_pct": 63.5,
+        "med_lo_flip_count": 0,
+        "med_lo_flip_pct": 0.0,
+        "median_span_all": 0.1079,
+        "q90_span_all": 0.176,
+        "median_span_hi_med_flips": 0.1224
+      },
+      "OH/Cl": {
+        "count": 136,
+        "any_flip_count": 89,
+        "any_flip_pct": 65.44,
+        "hi_med_flip_count": 89,
+        "hi_med_flip_pct": 65.44,
+        "med_lo_flip_count": 0,
+        "med_lo_flip_pct": 0.0,
+        "median_span_all": 0.0967,
+        "q90_span_all": 0.1786,
+        "median_span_hi_med_flips": 0.1176
+      },
+      "OH/Br": {
+        "count": 138,
+        "any_flip_count": 85,
+        "any_flip_pct": 61.59,
+        "hi_med_flip_count": 85,
+        "hi_med_flip_pct": 61.59,
+        "med_lo_flip_count": 0,
+        "med_lo_flip_pct": 0.0,
+        "median_span_all": 0.1005,
+        "q90_span_all": 0.1751,
+        "median_span_hi_med_flips": 0.1122
+      },
+      "OH/I": {
+        "count": 131,
+        "any_flip_count": 77,
+        "any_flip_pct": 58.78,
+        "hi_med_flip_count": 77,
+        "hi_med_flip_pct": 58.78,
+        "med_lo_flip_count": 0,
+        "med_lo_flip_pct": 0.0,
+        "median_span_all": 0.0694,
+        "q90_span_all": 0.1378,
+        "median_span_hi_med_flips": 0.0928
+      },
+      "OH/S": {
+        "count": 133,
+        "any_flip_count": 96,
+        "any_flip_pct": 72.18,
+        "hi_med_flip_count": 96,
+        "hi_med_flip_pct": 72.18,
+        "med_lo_flip_count": 0,
+        "med_lo_flip_pct": 0.0,
+        "median_span_all": 0.1224,
+        "q90_span_all": 0.2121,
+        "median_span_hi_med_flips": 0.1327
+      },
+      "OH/Se": {
+        "count": 134,
+        "any_flip_count": 102,
+        "any_flip_pct": 76.12,
+        "hi_med_flip_count": 102,
+        "hi_med_flip_pct": 76.12,
+        "med_lo_flip_count": 0,
+        "med_lo_flip_pct": 0.0,
+        "median_span_all": 0.1149,
+        "q90_span_all": 0.2544,
+        "median_span_hi_med_flips": 0.1341
+      }
+    },
+    "global_min_energy_complete_4_stacking": {
+      "n_families": 2838,
+      "T_fcc_T_fcc_count": 2217,
+      "T_fcc_T_fcc_pct": 78.12,
+      "mixed_total_count": 521,
+      "mixed_total_pct": 18.36,
+      "T_fcc_T_hcp_count": 298,
+      "T_hcp_T_fcc_count": 223,
+      "T_hcp_T_hcp_count": 100,
+      "T_hcp_T_hcp_pct": 3.52,
+      "when_non_ff_wins_median_stabilization_meV": 117.48
+    },
+    "global_min_energy_all_complete_3or4": {
+      "n_families": 2890,
+      "T_fcc_T_fcc_count": 2254,
+      "T_fcc_T_fcc_pct": 77.99,
+      "mixed_total_count": 525,
+      "mixed_total_pct": 18.17,
+      "T_fcc_T_hcp_count": 302,
+      "T_hcp_T_fcc_count": 223,
+      "T_hcp_T_hcp_count": 111,
+      "T_hcp_T_hcp_pct": 3.84,
+      "when_non_ff_wins_median_stabilization_meV": 116.22
+    },
+    "global_min_energy_all_multi_3354": {
+      "n_families": 3354,
+      "T_fcc_T_fcc_count": 2548,
+      "T_fcc_T_fcc_pct": 75.97,
+      "mixed_total_count": 684,
+      "mixed_total_pct": 20.39,
+      "T_fcc_T_hcp_count": 408,
+      "T_hcp_T_fcc_count": 276,
+      "T_hcp_T_hcp_count": 122,
+      "T_hcp_T_hcp_pct": 3.64,
+      "when_non_ff_wins_median_stabilization_meV": 114.75
+    },
+    "pairwise_E_ff_lt_E_hh": {
+      "n_pairs": 3082,
+      "ff_lower_count": 2905,
+      "ff_lower_pct": 94.26,
+      "median_E_ff_minus_E_hh_meV": -537.66
+    },
+    "high_NFE_by_stacking": {
+      "OH_OH_ff_pct": 95.77,
+      "OH_OH_hh_pct": 72.22,
+      "OH_T_ff_pct": 74.68,
+      "OH_T_hh_pct": 55.82,
+      "OH_T_counter_T_hcp_pct": 58.75,
+      "OH_T_counter_T_fcc_pct": 71.63,
+      "OH_T_counter_T_fcc_boost_pp": 12.88,
+      "OH_T_OH_T_hcp_pct": 62.18,
+      "OH_T_OH_T_fcc_pct": 68.17,
+      "OH_T_OH_T_fcc_boost_pp": 5.99,
+      "OH_T_dE_median_hh_eV": 0.358,
+      "OH_T_dE_median_ff_eV": 0.016,
+      "OH_all_dE_median_hh_eV": 0.3,
+      "OH_all_dE_median_ff_eV": 0.009,
+      "OH_T_elf_oh_median_S_oh_hcp": 0.0069,
+      "OH_T_elf_oh_median_S_oh_fcc": 0.0196
+    },
+    "showcase_flips": {
+      "MoZrC_Se_OH": [
+        {
+          "Structure_Name": "Mo-Zr-C-Se-OH-T_hcp-T_fcc",
+          "ordered_as": "Mo(Se)-Zr(OH)",
+          "stacking_ordered": "T_fcc-T_hcp",
+          "v12_Stacking_Top_Bottom": "T_fcc-T_hcp",
+          "Total_Energy_eV": -47.273,
+          "NFE_Pseudo_Score": 0.894,
+          "NFE_Atomic_Projection_Total": 0.175,
+          "NFE_Energy_Relative_EF_eV": 0.0147,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Mo-Zr-C-Se-OH-T_fcc-T_fcc",
+          "ordered_as": "Mo(Se)-Zr(OH)",
+          "stacking_ordered": "T_hcp-T_hcp",
+          "v12_Stacking_Top_Bottom": "T_hcp-T_hcp",
+          "Total_Energy_eV": -47.4052,
+          "NFE_Pseudo_Score": 0.8446,
+          "NFE_Atomic_Projection_Total": 0.171,
+          "NFE_Energy_Relative_EF_eV": -0.0712,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Mo-Zr-C-Se-OH-T_hcp-T_hcp",
+          "ordered_as": "Mo(Se)-Zr(OH)",
+          "stacking_ordered": "T_fcc-T_fcc",
+          "v12_Stacking_Top_Bottom": "T_fcc-T_fcc",
+          "Total_Energy_eV": -47.4365,
+          "NFE_Pseudo_Score": 0.8258,
+          "NFE_Atomic_Projection_Total": 0.179,
+          "NFE_Energy_Relative_EF_eV": 0.0061,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Mo-Zr-C-Se-OH-T_fcc-T_hcp",
+          "ordered_as": "Mo(Se)-Zr(OH)",
+          "stacking_ordered": "T_hcp-T_fcc",
+          "v12_Stacking_Top_Bottom": "T_hcp-T_fcc",
+          "Total_Energy_eV": -47.4079,
+          "NFE_Pseudo_Score": 0.5031,
+          "NFE_Atomic_Projection_Total": 0.764,
+          "NFE_Energy_Relative_EF_eV": 1.2001,
+          "NFE_Pseudo_Label": "medium"
+        }
+      ],
+      "ScZrN_OH_Se": [
+        {
+          "Structure_Name": "Sc-Zr-N-OH-Se-T_hcp-T_fcc",
+          "ordered_as": "Sc(OH)-Zr(Se)",
+          "stacking_ordered": "T_fcc-T_hcp",
+          "v12_Stacking_Top_Bottom": "T_fcc-T_hcp",
+          "Total_Energy_eV": -45.4356,
+          "NFE_Pseudo_Score": 0.9203,
+          "NFE_Atomic_Projection_Total": 0.144,
+          "NFE_Energy_Relative_EF_eV": 0.0049,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Sc-Zr-N-OH-Se-T_fcc-T_hcp",
+          "ordered_as": "Sc(OH)-Zr(Se)",
+          "stacking_ordered": "T_hcp-T_fcc",
+          "v12_Stacking_Top_Bottom": "T_hcp-T_fcc",
+          "Total_Energy_eV": -45.2655,
+          "NFE_Pseudo_Score": 0.8959,
+          "NFE_Atomic_Projection_Total": 0.161,
+          "NFE_Energy_Relative_EF_eV": 0.0447,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Sc-Zr-N-OH-Se-T_fcc-T_fcc",
+          "ordered_as": "Sc(OH)-Zr(Se)",
+          "stacking_ordered": "T_hcp-T_hcp",
+          "v12_Stacking_Top_Bottom": "T_hcp-T_hcp",
+          "Total_Energy_eV": -45.065,
+          "NFE_Pseudo_Score": 0.5556,
+          "NFE_Atomic_Projection_Total": 0.264,
+          "NFE_Energy_Relative_EF_eV": 2.573,
+          "NFE_Pseudo_Label": "medium"
+        }
+      ],
+      "MoTiN_Se_OH": [
+        {
+          "Structure_Name": "Mo-Ti-N-Se-OH-T_hcp-T_fcc",
+          "ordered_as": "Mo(Se)-Ti(OH)",
+          "stacking_ordered": "T_fcc-T_hcp",
+          "v12_Stacking_Top_Bottom": "T_fcc-T_hcp",
+          "Total_Energy_eV": -46.2762,
+          "NFE_Pseudo_Score": 0.906,
+          "NFE_Atomic_Projection_Total": 0.157,
+          "NFE_Energy_Relative_EF_eV": -0.0302,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Mo-Ti-N-Se-OH-T_hcp-T_hcp",
+          "ordered_as": "Mo(Se)-Ti(OH)",
+          "stacking_ordered": "T_fcc-T_fcc",
+          "v12_Stacking_Top_Bottom": "T_fcc-T_fcc",
+          "Total_Energy_eV": -46.6933,
+          "NFE_Pseudo_Score": 0.8823,
+          "NFE_Atomic_Projection_Total": 0.153,
+          "NFE_Energy_Relative_EF_eV": -0.0553,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Mo-Ti-N-Se-OH-T_fcc-T_fcc",
+          "ordered_as": "Mo(Se)-Ti(OH)",
+          "stacking_ordered": "T_hcp-T_hcp",
+          "v12_Stacking_Top_Bottom": "T_hcp-T_hcp",
+          "Total_Energy_eV": -46.4026,
+          "NFE_Pseudo_Score": 0.7998,
+          "NFE_Atomic_Projection_Total": 0.164,
+          "NFE_Energy_Relative_EF_eV": -0.0953,
+          "NFE_Pseudo_Label": "high"
+        },
+        {
+          "Structure_Name": "Mo-Ti-N-Se-OH-T_fcc-T_hcp",
+          "ordered_as": "Mo(Se)-Ti(OH)",
+          "stacking_ordered": "T_hcp-T_fcc",
+          "v12_Stacking_Top_Bottom": "T_hcp-T_fcc",
+          "Total_Energy_eV": -46.2973,
+          "NFE_Pseudo_Score": 0.5793,
+          "NFE_Atomic_Projection_Total": 0.859,
+          "NFE_Energy_Relative_EF_eV": 0.1918,
+          "NFE_Pseudo_Label": "medium"
+        }
+      ]
+    }
+  },
+  "magnetism_and_stoner": {
+    "threshold_muB": 0.1,
+    "mag_count": 3901,
+    "mag_pct": 30.42,
+    "nonmag_count": 8924,
+    "nonmag_pct": 69.58,
+    "M_pos_count": 3211,
+    "M_neg_count": 690,
+    "mag_share_of_high_NFE_count": 816,
+    "mag_share_of_high_NFE_pct": 35.65,
+    "Cr_or_V_share_of_all_mag_count": 3406,
+    "Cr_or_V_share_of_all_mag_pct": 87.31,
+    "Cr_or_V_share_of_mag_high_NFE_pct": 91.3,
+    "OH_bearing_overall_mag_high_pct": 77.75,
+    "OH_bearing_overall_nonmag_high_pct": 61.82,
+    "OH_per_metal_gain_range_pp": [
+      8.47,
+      39.35
+    ],
+    "fixed_Mpair_X_OH_stoner_paired": {
+      "n_pairs": 59,
+      "positive_pairs": 49,
+      "zero_pairs": 0,
+      "negative_pairs": 10,
+      "positive_pct": 83.05,
+      "median_gain_pp": 22.52,
+      "mean_gain_pp": 20.3,
+      "iqr_gain_pp": [
+        5.26,
+        39.03
+      ],
+      "wilcoxon_p": 5.521e-06,
+      "sensitivity_ge3_per_side": {
+        "n_pairs": 41,
+        "positive_pairs": 38,
+        "median_gain_pp": 26.83
+      },
+      "pairs": [
+        {
+          "pair": "Cr-Cr|N",
+          "n_mag": 21,
+          "n_nonmag": 1,
+          "mag_high_pct": 71.43,
+          "nonmag_high_pct": 0.0,
+          "gain_pp": 71.43
+        },
+        {
+          "pair": "Cr-Hf|C",
+          "n_mag": 30,
+          "n_nonmag": 8,
+          "mag_high_pct": 76.67,
+          "nonmag_high_pct": 37.5,
+          "gain_pp": 39.17
+        },
+        {
+          "pair": "Cr-Hf|N",
+          "n_mag": 40,
+          "n_nonmag": 3,
+          "mag_high_pct": 75.0,
+          "nonmag_high_pct": 33.33,
+          "gain_pp": 41.67
+        },
+        {
+          "pair": "Cr-Mo|C",
+          "n_mag": 42,
+          "n_nonmag": 5,
+          "mag_high_pct": 92.86,
+          "nonmag_high_pct": 0.0,
+          "gain_pp": 92.86
+        },
+        {
+          "pair": "Cr-Mo|N",
+          "n_mag": 40,
+          "n_nonmag": 8,
+          "mag_high_pct": 82.5,
+          "nonmag_high_pct": 37.5,
+          "gain_pp": 45.0
+        },
+        {
+          "pair": "Cr-Nb|C",
+          "n_mag": 43,
+          "n_nonmag": 9,
+          "mag_high_pct": 90.7,
+          "nonmag_high_pct": 44.44,
+          "gain_pp": 46.25
+        },
+        {
+          "pair": "Cr-Nb|N",
+          "n_mag": 42,
+          "n_nonmag": 10,
+          "mag_high_pct": 71.43,
+          "nonmag_high_pct": 40.0,
+          "gain_pp": 31.43
+        },
+        {
+          "pair": "Cr-Sc|C",
+          "n_mag": 41,
+          "n_nonmag": 10,
+          "mag_high_pct": 73.17,
+          "nonmag_high_pct": 10.0,
+          "gain_pp": 63.17
+        },
+        {
+          "pair": "Cr-Sc|N",
+          "n_mag": 51,
+          "n_nonmag": 1,
+          "mag_high_pct": 92.16,
+          "nonmag_high_pct": 100.0,
+          "gain_pp": -7.84
+        },
+        {
+          "pair": "Cr-Ta|C",
+          "n_mag": 46,
+          "n_nonmag": 5,
+          "mag_high_pct": 86.96,
+          "nonmag_high_pct": 40.0,
+          "gain_pp": 46.96
+        },
+        {
+          "pair": "Cr-Ta|N",
+          "n_mag": 37,
+          "n_nonmag": 15,
+          "mag_high_pct": 70.27,
+          "nonmag_high_pct": 26.67,
+          "gain_pp": 43.6
+        },
+        {
+          "pair": "Cr-Ti|C",
+          "n_mag": 46,
+          "n_nonmag": 4,
+          "mag_high_pct": 80.43,
+          "nonmag_high_pct": 25.0,
+          "gain_pp": 55.43
+        },
+        {
+          "pair": "Cr-Ti|N",
+          "n_mag": 45,
+          "n_nonmag": 3,
+          "mag_high_pct": 86.67,
+          "nonmag_high_pct": 33.33,
+          "gain_pp": 53.33
+        },
+        {
+          "pair": "Cr-V|C",
+          "n_mag": 38,
+          "n_nonmag": 7,
+          "mag_high_pct": 76.32,
+          "nonmag_high_pct": 71.43,
+          "gain_pp": 4.89
+        },
+        {
+          "pair": "Cr-V|N",
+          "n_mag": 28,
+          "n_nonmag": 20,
+          "mag_high_pct": 67.86,
+          "nonmag_high_pct": 70.0,
+          "gain_pp": -2.14
+        },
+        {
+          "pair": "Cr-W|C",
+          "n_mag": 36,
+          "n_nonmag": 8,
+          "mag_high_pct": 88.89,
+          "nonmag_high_pct": 50.0,
+          "gain_pp": 38.89
+        },
+        {
+          "pair": "Cr-W|N",
+          "n_mag": 34,
+          "n_nonmag": 7,
+          "mag_high_pct": 58.82,
+          "nonmag_high_pct": 0.0,
+          "gain_pp": 58.82
+        },
+        {
+          "pair": "Cr-Y|C",
+          "n_mag": 6,
+          "n_nonmag": 1,
+          "mag_high_pct": 83.33,
+          "nonmag_high_pct": 100.0,
+          "gain_pp": -16.67
+        },
+        {
+          "pair": "Hf-Nb|N",
+          "n_mag": 4,
+          "n_nonmag": 44,
+          "mag_high_pct": 75.0,
+          "nonmag_high_pct": 47.73,
+          "gain_pp": 27.27
+        },
+        {
+          "pair": "Hf-Ta|N",
+          "n_mag": 6,
+          "n_nonmag": 45,
+          "mag_high_pct": 66.67,
+          "nonmag_high_pct": 46.67,
+          "gain_pp": 20.0
+        },
+        {
+          "pair": "Mo-Nb|C",
+          "n_mag": 1,
+          "n_nonmag": 51,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 74.51,
+          "gain_pp": 25.49
+        },
+        {
+          "pair": "Mo-Nb|N",
+          "n_mag": 1,
+          "n_nonmag": 49,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 32.65,
+          "gain_pp": 67.35
+        },
+        {
+          "pair": "Mo-Ta|C",
+          "n_mag": 1,
+          "n_nonmag": 51,
+          "mag_high_pct": 0.0,
+          "nonmag_high_pct": 66.67,
+          "gain_pp": -66.67
+        },
+        {
+          "pair": "Mo-Ta|N",
+          "n_mag": 3,
+          "n_nonmag": 49,
+          "mag_high_pct": 66.67,
+          "nonmag_high_pct": 32.65,
+          "gain_pp": 34.01
+        },
+        {
+          "pair": "Mo-Ti|N",
+          "n_mag": 9,
+          "n_nonmag": 43,
+          "mag_high_pct": 77.78,
+          "nonmag_high_pct": 72.09,
+          "gain_pp": 5.68
+        },
+        {
+          "pair": "Mo-V|C",
+          "n_mag": 8,
+          "n_nonmag": 44,
+          "mag_high_pct": 87.5,
+          "nonmag_high_pct": 79.55,
+          "gain_pp": 7.95
+        },
+        {
+          "pair": "Mo-V|N",
+          "n_mag": 12,
+          "n_nonmag": 38,
+          "mag_high_pct": 41.67,
+          "nonmag_high_pct": 47.37,
+          "gain_pp": -5.7
+        },
+        {
+          "pair": "Mo-W|N",
+          "n_mag": 3,
+          "n_nonmag": 49,
+          "mag_high_pct": 0.0,
+          "nonmag_high_pct": 24.49,
+          "gain_pp": -24.49
+        },
+        {
+          "pair": "Mo-Y|C",
+          "n_mag": 12,
+          "n_nonmag": 37,
+          "mag_high_pct": 66.67,
+          "nonmag_high_pct": 64.86,
+          "gain_pp": 1.8
+        },
+        {
+          "pair": "Mo-Y|N",
+          "n_mag": 17,
+          "n_nonmag": 33,
+          "mag_high_pct": 64.71,
+          "nonmag_high_pct": 57.58,
+          "gain_pp": 7.13
+        },
+        {
+          "pair": "Mo-Zr|C",
+          "n_mag": 2,
+          "n_nonmag": 50,
+          "mag_high_pct": 50.0,
+          "nonmag_high_pct": 82.0,
+          "gain_pp": -32.0
+        },
+        {
+          "pair": "Mo-Zr|N",
+          "n_mag": 14,
+          "n_nonmag": 38,
+          "mag_high_pct": 50.0,
+          "nonmag_high_pct": 44.74,
+          "gain_pp": 5.26
+        },
+        {
+          "pair": "Nb-Sc|C",
+          "n_mag": 1,
+          "n_nonmag": 51,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 68.63,
+          "gain_pp": 31.37
+        },
+        {
+          "pair": "Nb-Sc|N",
+          "n_mag": 1,
+          "n_nonmag": 51,
+          "mag_high_pct": 0.0,
+          "nonmag_high_pct": 54.9,
+          "gain_pp": -54.9
+        },
+        {
+          "pair": "Nb-V|C",
+          "n_mag": 8,
+          "n_nonmag": 44,
+          "mag_high_pct": 87.5,
+          "nonmag_high_pct": 77.27,
+          "gain_pp": 10.23
+        },
+        {
+          "pair": "Nb-V|N",
+          "n_mag": 19,
+          "n_nonmag": 33,
+          "mag_high_pct": 84.21,
+          "nonmag_high_pct": 60.61,
+          "gain_pp": 23.6
+        },
+        {
+          "pair": "Sc-Ta|C",
+          "n_mag": 1,
+          "n_nonmag": 51,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 78.43,
+          "gain_pp": 21.57
+        },
+        {
+          "pair": "Sc-Ta|N",
+          "n_mag": 7,
+          "n_nonmag": 45,
+          "mag_high_pct": 57.14,
+          "nonmag_high_pct": 48.89,
+          "gain_pp": 8.25
+        },
+        {
+          "pair": "Sc-V|C",
+          "n_mag": 1,
+          "n_nonmag": 51,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 56.86,
+          "gain_pp": 43.14
+        },
+        {
+          "pair": "Sc-V|N",
+          "n_mag": 40,
+          "n_nonmag": 12,
+          "mag_high_pct": 80.0,
+          "nonmag_high_pct": 58.33,
+          "gain_pp": 21.67
+        },
+        {
+          "pair": "Sc-Y|C",
+          "n_mag": 2,
+          "n_nonmag": 12,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 33.33,
+          "gain_pp": 66.67
+        },
+        {
+          "pair": "Sc-Y|N",
+          "n_mag": 9,
+          "n_nonmag": 41,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 95.12,
+          "gain_pp": 4.88
+        },
+        {
+          "pair": "Sc-Zr|C",
+          "n_mag": 1,
+          "n_nonmag": 50,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 90.0,
+          "gain_pp": 10.0
+        },
+        {
+          "pair": "Sc-Zr|N",
+          "n_mag": 2,
+          "n_nonmag": 46,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 86.96,
+          "gain_pp": 13.04
+        },
+        {
+          "pair": "Ta-Ti|N",
+          "n_mag": 6,
+          "n_nonmag": 46,
+          "mag_high_pct": 66.67,
+          "nonmag_high_pct": 56.52,
+          "gain_pp": 10.14
+        },
+        {
+          "pair": "Ta-V|C",
+          "n_mag": 11,
+          "n_nonmag": 41,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 73.17,
+          "gain_pp": 26.83
+        },
+        {
+          "pair": "Ta-V|N",
+          "n_mag": 23,
+          "n_nonmag": 29,
+          "mag_high_pct": 69.57,
+          "nonmag_high_pct": 44.83,
+          "gain_pp": 24.74
+        },
+        {
+          "pair": "Ta-W|C",
+          "n_mag": 1,
+          "n_nonmag": 51,
+          "mag_high_pct": 0.0,
+          "nonmag_high_pct": 68.63,
+          "gain_pp": -68.63
+        },
+        {
+          "pair": "Ti-V|C",
+          "n_mag": 6,
+          "n_nonmag": 46,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 63.04,
+          "gain_pp": 36.96
+        },
+        {
+          "pair": "Ti-V|N",
+          "n_mag": 14,
+          "n_nonmag": 38,
+          "mag_high_pct": 78.57,
+          "nonmag_high_pct": 63.16,
+          "gain_pp": 15.41
+        },
+        {
+          "pair": "Ti-Y|N",
+          "n_mag": 1,
+          "n_nonmag": 38,
+          "mag_high_pct": 100.0,
+          "nonmag_high_pct": 94.74,
+          "gain_pp": 5.26
+        },
+        {
+          "pair": "V-V|C",
+          "n_mag": 2,
+          "n_nonmag": 25,
+          "mag_high_pct": 50.0,
+          "nonmag_high_pct": 60.0,
+          "gain_pp": -10.0
+        },
+        {
+          "pair": "V-V|N",
+          "n_mag": 9,
+          "n_nonmag": 18,
+          "mag_high_pct": 77.78,
+          "nonmag_high_pct": 38.89,
+          "gain_pp": 38.89
+        },
+        {
+          "pair": "V-W|C",
+          "n_mag": 11,
+          "n_nonmag": 41,
+          "mag_high_pct": 63.64,
+          "nonmag_high_pct": 58.54,
+          "gain_pp": 5.1
+        },
+        {
+          "pair": "V-W|N",
+          "n_mag": 16,
+          "n_nonmag": 35,
+          "mag_high_pct": 56.25,
+          "nonmag_high_pct": 25.71,
+          "gain_pp": 30.54
+        },
+        {
+          "pair": "V-Y|C",
+          "n_mag": 2,
+          "n_nonmag": 49,
+          "mag_high_pct": 50.0,
+          "nonmag_high_pct": 42.86,
+          "gain_pp": 7.14
+        },
+        {
+          "pair": "V-Y|N",
+          "n_mag": 26,
+          "n_nonmag": 20,
+          "mag_high_pct": 96.15,
+          "nonmag_high_pct": 60.0,
+          "gain_pp": 36.15
+        },
+        {
+          "pair": "V-Zr|C",
+          "n_mag": 17,
+          "n_nonmag": 35,
+          "mag_high_pct": 88.24,
+          "nonmag_high_pct": 65.71,
+          "gain_pp": 22.52
+        },
+        {
+          "pair": "V-Zr|N",
+          "n_mag": 27,
+          "n_nonmag": 20,
+          "mag_high_pct": 92.59,
+          "nonmag_high_pct": 55.0,
+          "gain_pp": 37.59
+        }
+      ],
+      "sensitivity_ge5_per_side": {
+        "n_pairs": 35,
+        "positive_pairs": 33,
+        "median_gain_pp": 23.6
+      }
+    },
+    "minority_spin_channel": {
+      "all_mag_minority_count": 1755,
+      "all_mag_minority_pct": 44.99,
+      "mag_high_NFE_minority_count": 400,
+      "mag_high_NFE_minority_pct": 49.02,
+      "raw_down_overall_count": 6163,
+      "raw_down_mag_count": 1825
+    },
+    "per_metal": {
+      "Sc": {
+        "count": 2375,
+        "C_high_pct": 19.46,
+        "N_high_pct": 20.22,
+        "mag_pct": 23.92,
+        "mag_pct_excluding_CrV_partners": 7.37,
+        "OH_mag_high_pct": 82.8,
+        "OH_nonmag_high_pct": 71.73,
+        "OH_stoner_gain_pp": 11.07,
+        "OH_mag_excl_CrV_count": 24,
+        "OH_mag_excl_CrV_high_pct": 83.33
+      },
+      "Y": {
+        "count": 1122,
+        "C_high_pct": 14.57,
+        "N_high_pct": 22.96,
+        "mag_pct": 30.04,
+        "mag_pct_excluding_CrV_partners": 26.49,
+        "OH_mag_high_pct": 82.67,
+        "OH_nonmag_high_pct": 67.53,
+        "OH_stoner_gain_pp": 15.14,
+        "OH_mag_excl_CrV_count": 41,
+        "OH_mag_excl_CrV_high_pct": 75.61
+      },
+      "Ti": {
+        "count": 1825,
+        "C_high_pct": 19.06,
+        "N_high_pct": 20.43,
+        "mag_pct": 27.29,
+        "mag_pct_excluding_CrV_partners": 6.26,
+        "OH_mag_high_pct": 82.68,
+        "OH_nonmag_high_pct": 69.4,
+        "OH_stoner_gain_pp": 13.28,
+        "OH_mag_excl_CrV_count": 16,
+        "OH_mag_excl_CrV_high_pct": 75.0
+      },
+      "Zr": {
+        "count": 1251,
+        "C_high_pct": 21.68,
+        "N_high_pct": 18.25,
+        "mag_pct": 18.94,
+        "mag_pct_excluding_CrV_partners": 10.44,
+        "OH_mag_high_pct": 80.95,
+        "OH_nonmag_high_pct": 72.04,
+        "OH_stoner_gain_pp": 8.91,
+        "OH_mag_excl_CrV_count": 19,
+        "OH_mag_excl_CrV_high_pct": 57.89
+      },
+      "Hf": {
+        "count": 1260,
+        "C_high_pct": 19.94,
+        "N_high_pct": 16.46,
+        "mag_pct": 22.14,
+        "mag_pct_excluding_CrV_partners": 4.78,
+        "OH_mag_high_pct": 75.0,
+        "OH_nonmag_high_pct": 66.53,
+        "OH_stoner_gain_pp": 8.47,
+        "OH_mag_excl_CrV_count": 10,
+        "OH_mag_excl_CrV_high_pct": 70.0
+      },
+      "V": {
+        "count": 3544,
+        "C_high_pct": 18.69,
+        "N_high_pct": 16.87,
+        "mag_pct": 33.3,
+        "mag_pct_excluding_CrV_partners": null,
+        "OH_mag_high_pct": 78.62,
+        "OH_nonmag_high_pct": 58.82,
+        "OH_stoner_gain_pp": 19.8,
+        "OH_mag_excl_CrV_count": 0,
+        "OH_mag_excl_CrV_high_pct": null
+      },
+      "Nb": {
+        "count": 2651,
+        "C_high_pct": 19.91,
+        "N_high_pct": 14.92,
+        "mag_pct": 17.62,
+        "mag_pct_excluding_CrV_partners": 2.83,
+        "OH_mag_high_pct": 81.67,
+        "OH_nonmag_high_pct": 64.84,
+        "OH_stoner_gain_pp": 16.83,
+        "OH_mag_excl_CrV_count": 8,
+        "OH_mag_excl_CrV_high_pct": 75.0
+      },
+      "Ta": {
+        "count": 3246,
+        "C_high_pct": 20.34,
+        "N_high_pct": 13.05,
+        "mag_pct": 15.96,
+        "mag_pct_excluding_CrV_partners": 3.6,
+        "OH_mag_high_pct": 76.06,
+        "OH_nonmag_high_pct": 59.89,
+        "OH_stoner_gain_pp": 16.17,
+        "OH_mag_excl_CrV_count": 25,
+        "OH_mag_excl_CrV_high_pct": 60.0
+      },
+      "Cr": {
+        "count": 3017,
+        "C_high_pct": 19.77,
+        "N_high_pct": 19.47,
+        "mag_pct": 82.66,
+        "mag_pct_excluding_CrV_partners": null,
+        "OH_mag_high_pct": 78.55,
+        "OH_nonmag_high_pct": 39.2,
+        "OH_stoner_gain_pp": 39.35,
+        "OH_mag_excl_CrV_count": 0,
+        "OH_mag_excl_CrV_high_pct": null
+      },
+      "Mo": {
+        "count": 3036,
+        "C_high_pct": 19.43,
+        "N_high_pct": 13.26,
+        "mag_pct": 21.18,
+        "mag_pct_excluding_CrV_partners": 13.12,
+        "OH_mag_high_pct": 73.94,
+        "OH_nonmag_high_pct": 57.03,
+        "OH_stoner_gain_pp": 16.91,
+        "OH_mag_excl_CrV_count": 63,
+        "OH_mag_excl_CrV_high_pct": 60.32
+      },
+      "W": {
+        "count": 1519,
+        "C_high_pct": 16.49,
+        "N_high_pct": 8.28,
+        "mag_pct": 24.56,
+        "mag_pct_excluding_CrV_partners": 2.47,
+        "OH_mag_high_pct": 67.33,
+        "OH_nonmag_high_pct": 43.79,
+        "OH_stoner_gain_pp": 23.54,
+        "OH_mag_excl_CrV_count": 4,
+        "OH_mag_excl_CrV_high_pct": 0.0
+      }
+    }
+  },
+  "janus_mixing_energy": {
+    "definition": "dE_mix = E(M'M''XT'T'') - 0.5 * [E(M'_2 X T'_2) + E(M''_2 X T''_2)] (exact atom conservation for all M', M'', T', T'')",
+    "symmetric_parents_available_in_JMXDB": {
+      "total_slabs": 164,
+      "unique_M_X_T_parents": 57,
+      "complete_7term_CN_metals": [
+        "Cr",
+        "Nb",
+        "Ta",
+        "V"
+      ],
+      "zr_symmetric_slabs": [
+        {
+          "Structure_Name": "Zr-Zr-N-S-S-T_hcp-T_hcp",
+          "X_Element": "N",
+          "Termination_Top": "S",
+          "Stacking_Top": "T_fcc",
+          "Total_Energy_eV": -42.32275596
+        }
+      ]
+    },
+    "ground_state_composition_vs_gs_parents": {
+      "overall": {
+        "count": 763,
+        "median_eV_per_fu": 0.0127,
+        "iqr_eV_per_fu": [
+          -0.1298,
+          0.1451
+        ],
+        "mean_eV_per_fu": 0.03,
+        "median_meV_per_atom": 2.28,
+        "iqr_meV_per_atom": [
+          -24.68,
+          27.02
+        ],
+        "mean_meV_per_atom": 5.45,
+        "min_meV_per_atom": -95.77,
+        "max_meV_per_atom": 199.46,
+        "exothermic_lt_0_count": 360,
+        "exothermic_lt_0_pct": 47.18,
+        "le_25_meV_per_atom_pct": 73.66,
+        "le_50_meV_per_atom_pct": 85.71,
+        "le_100_meV_per_atom_pct": 96.72
+      },
+      "by_janus_type": {
+        "Dual-Janus": {
+          "count": 510,
+          "median_eV_per_fu": -0.0083,
+          "iqr_eV_per_fu": [
+            -0.16,
+            0.1509
+          ],
+          "mean_eV_per_fu": 0.0198,
+          "median_meV_per_atom": -1.66,
+          "iqr_meV_per_atom": [
+            -30.15,
+            27.24
+          ],
+          "mean_meV_per_atom": 3.52,
+          "min_meV_per_atom": -95.77,
+          "max_meV_per_atom": 199.46,
+          "exothermic_lt_0_count": 263,
+          "exothermic_lt_0_pct": 51.57,
+          "le_25_meV_per_atom_pct": 73.14,
+          "le_50_meV_per_atom_pct": 85.1,
+          "le_100_meV_per_atom_pct": 96.08
+        },
+        "M-Janus": {
+          "count": 85,
+          "median_eV_per_fu": -0.0689,
+          "iqr_eV_per_fu": [
+            -0.1846,
+            -0.0133
+          ],
+          "mean_eV_per_fu": -0.0757,
+          "median_meV_per_atom": -13.78,
+          "iqr_meV_per_atom": [
+            -33.76,
+            -2.66
+          ],
+          "mean_meV_per_atom": -14.47,
+          "min_meV_per_atom": -75.88,
+          "max_meV_per_atom": 77.16,
+          "exothermic_lt_0_count": 65,
+          "exothermic_lt_0_pct": 76.47,
+          "le_25_meV_per_atom_pct": 91.76,
+          "le_50_meV_per_atom_pct": 95.29,
+          "le_100_meV_per_atom_pct": 100.0
+        },
+        "T-Janus": {
+          "count": 168,
+          "median_eV_per_fu": 0.0745,
+          "iqr_eV_per_fu": [
+            0.0167,
+            0.1735
+          ],
+          "mean_eV_per_fu": 0.1144,
+          "median_meV_per_atom": 14.75,
+          "iqr_meV_per_atom": [
+            3.33,
+            34.19
+          ],
+          "mean_meV_per_atom": 21.41,
+          "min_meV_per_atom": -49.96,
+          "max_meV_per_atom": 181.96,
+          "exothermic_lt_0_count": 32,
+          "exothermic_lt_0_pct": 19.05,
+          "le_25_meV_per_atom_pct": 66.07,
+          "le_50_meV_per_atom_pct": 82.74,
+          "le_100_meV_per_atom_pct": 97.02
+        }
+      },
+      "OH_bearing": {
+        "count": 205,
+        "median_eV_per_fu": 0.0413,
+        "iqr_eV_per_fu": [
+          -0.0999,
+          0.1703
+        ],
+        "mean_eV_per_fu": 0.0646,
+        "median_meV_per_atom": 6.89,
+        "iqr_meV_per_atom": [
+          -16.65,
+          28.38
+        ],
+        "mean_meV_per_atom": 10.88,
+        "min_meV_per_atom": -65.89,
+        "max_meV_per_atom": 135.25,
+        "exothermic_lt_0_count": 86,
+        "exothermic_lt_0_pct": 41.95,
+        "le_25_meV_per_atom_pct": 70.73,
+        "le_50_meV_per_atom_pct": 84.39,
+        "le_100_meV_per_atom_pct": 97.07
+      },
+      "non_OH": {
+        "count": 558,
+        "median_eV_per_fu": 0.003,
+        "iqr_eV_per_fu": [
+          -0.1385,
+          0.1277
+        ],
+        "mean_eV_per_fu": 0.0173,
+        "median_meV_per_atom": 0.6,
+        "iqr_meV_per_atom": [
+          -27.7,
+          25.54
+        ],
+        "mean_meV_per_atom": 3.46,
+        "min_meV_per_atom": -95.77,
+        "max_meV_per_atom": 199.46,
+        "exothermic_lt_0_count": 274,
+        "exothermic_lt_0_pct": 49.1,
+        "le_25_meV_per_atom_pct": 74.73,
+        "le_50_meV_per_atom_pct": 86.2,
+        "le_100_meV_per_atom_pct": 96.59
+      },
+      "high_NFE": {
+        "count": 164,
+        "median_eV_per_fu": 0.0143,
+        "iqr_eV_per_fu": [
+          -0.1219,
+          0.1384
+        ],
+        "mean_eV_per_fu": 0.0202,
+        "median_meV_per_atom": 2.38,
+        "iqr_meV_per_atom": [
+          -19.91,
+          23.07
+        ],
+        "mean_meV_per_atom": 3.51,
+        "min_meV_per_atom": -65.89,
+        "max_meV_per_atom": 132.94,
+        "exothermic_lt_0_count": 77,
+        "exothermic_lt_0_pct": 46.95,
+        "le_25_meV_per_atom_pct": 78.66,
+        "le_50_meV_per_atom_pct": 91.46,
+        "le_100_meV_per_atom_pct": 98.17
+      }
+    },
+    "all_eligible_slabs_vs_same_local_stacking_parents": {
+      "overall": {
+        "count": 2787,
+        "median_eV_per_fu": 0.0688,
+        "iqr_eV_per_fu": [
+          -0.0682,
+          0.2846
+        ],
+        "mean_eV_per_fu": 0.1364,
+        "median_meV_per_atom": 12.98,
+        "iqr_meV_per_atom": [
+          -13.04,
+          53.9
+        ],
+        "mean_meV_per_atom": 25.7,
+        "min_meV_per_atom": -130.48,
+        "max_meV_per_atom": 321.84,
+        "exothermic_lt_0_count": 1030,
+        "exothermic_lt_0_pct": 36.96,
+        "le_25_meV_per_atom_pct": 59.35,
+        "le_50_meV_per_atom_pct": 73.09,
+        "le_100_meV_per_atom_pct": 89.09
+      },
+      "by_janus_type": {
+        "Dual-Janus": {
+          "count": 1859,
+          "median_eV_per_fu": 0.0665,
+          "iqr_eV_per_fu": [
+            -0.087,
+            0.3146
+          ],
+          "mean_eV_per_fu": 0.1406,
+          "median_meV_per_atom": 12.73,
+          "iqr_meV_per_atom": [
+            -16.6,
+            59.38
+          ],
+          "mean_meV_per_atom": 26.47,
+          "min_meV_per_atom": -130.48,
+          "max_meV_per_atom": 321.84,
+          "exothermic_lt_0_count": 731,
+          "exothermic_lt_0_pct": 39.32,
+          "le_25_meV_per_atom_pct": 58.26,
+          "le_50_meV_per_atom_pct": 70.68,
+          "le_100_meV_per_atom_pct": 87.68
+        },
+        "M-Janus": {
+          "count": 319,
+          "median_eV_per_fu": -0.0159,
+          "iqr_eV_per_fu": [
+            -0.1118,
+            0.1279
+          ],
+          "mean_eV_per_fu": 0.0166,
+          "median_meV_per_atom": -3.13,
+          "iqr_meV_per_atom": [
+            -20.8,
+            23.8
+          ],
+          "mean_meV_per_atom": 3.11,
+          "min_meV_per_atom": -98.28,
+          "max_meV_per_atom": 153.18,
+          "exothermic_lt_0_count": 172,
+          "exothermic_lt_0_pct": 53.92,
+          "le_25_meV_per_atom_pct": 75.55,
+          "le_50_meV_per_atom_pct": 90.6,
+          "le_100_meV_per_atom_pct": 98.43
+        },
+        "T-Janus": {
+          "count": 609,
+          "median_eV_per_fu": 0.1146,
+          "iqr_eV_per_fu": [
+            0.012,
+            0.2964
+          ],
+          "mean_eV_per_fu": 0.1864,
+          "median_meV_per_atom": 21.54,
+          "iqr_meV_per_atom": [
+            2.41,
+            54.86
+          ],
+          "mean_meV_per_atom": 35.18,
+          "min_meV_per_atom": -76.32,
+          "max_meV_per_atom": 252.57,
+          "exothermic_lt_0_count": 127,
+          "exothermic_lt_0_pct": 20.85,
+          "le_25_meV_per_atom_pct": 54.19,
+          "le_50_meV_per_atom_pct": 71.26,
+          "le_100_meV_per_atom_pct": 88.51
+        }
+      },
+      "OH_bearing": {
+        "count": 777,
+        "median_eV_per_fu": 0.1052,
+        "iqr_eV_per_fu": [
+          -0.0408,
+          0.3292
+        ],
+        "mean_eV_per_fu": 0.1697,
+        "median_meV_per_atom": 16.8,
+        "iqr_meV_per_atom": [
+          -6.48,
+          54.61
+        ],
+        "mean_meV_per_atom": 28.25,
+        "min_meV_per_atom": -78.54,
+        "max_meV_per_atom": 259.38,
+        "exothermic_lt_0_count": 256,
+        "exothermic_lt_0_pct": 32.95,
+        "le_25_meV_per_atom_pct": 57.79,
+        "le_50_meV_per_atom_pct": 72.33,
+        "le_100_meV_per_atom_pct": 90.22
+      },
+      "high_NFE": {
+        "count": 536,
+        "median_eV_per_fu": 0.0493,
+        "iqr_eV_per_fu": [
+          -0.079,
+          0.2444
+        ],
+        "mean_eV_per_fu": 0.1077,
+        "median_meV_per_atom": 8.2,
+        "iqr_meV_per_atom": [
+          -13.09,
+          39.92
+        ],
+        "mean_meV_per_atom": 17.9,
+        "min_meV_per_atom": -78.54,
+        "max_meV_per_atom": 256.7,
+        "exothermic_lt_0_count": 216,
+        "exothermic_lt_0_pct": 40.3,
+        "le_25_meV_per_atom_pct": 66.23,
+        "le_50_meV_per_atom_pct": 79.66,
+        "le_100_meV_per_atom_pct": 93.84
+      }
+    },
+    "all_eligible_slabs_vs_gs_parents": {
+      "overall": {
+        "count": 2952,
+        "median_eV_per_fu": 0.3452,
+        "iqr_eV_per_fu": [
+          0.0817,
+          0.5924
+        ],
+        "mean_eV_per_fu": 0.3675,
+        "median_meV_per_atom": 65.11,
+        "iqr_meV_per_atom": [
+          15.58,
+          112.6
+        ],
+        "mean_meV_per_atom": 70.01,
+        "min_meV_per_atom": -95.77,
+        "max_meV_per_atom": 403.52,
+        "exothermic_lt_0_count": 479,
+        "exothermic_lt_0_pct": 16.23,
+        "le_25_meV_per_atom_pct": 29.91,
+        "le_50_meV_per_atom_pct": 42.11,
+        "le_100_meV_per_atom_pct": 69.17
+      }
+    },
+    "unseen9_parent_availability": [
+      {
+        "case": "U1",
+        "formula": "ZrNbC(OH)(OH)",
+        "parent1": "Zr2C(OH)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Nb2C(OH)2",
+        "parent2_in_JMXDB": true,
+        "parent2_gs_E_eV": -54.7482,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "U2",
+        "formula": "ZrTaC(OH)(Cl)",
+        "parent1": "Zr2C(OH)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Ta2C(Cl)2",
+        "parent2_in_JMXDB": true,
+        "parent2_gs_E_eV": -42.0592,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "U3",
+        "formula": "HfTiN(OH)(OH)",
+        "parent1": "Hf2N(OH)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Ti2N(OH)2",
+        "parent2_in_JMXDB": false,
+        "parent2_gs_E_eV": null,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "U4",
+        "formula": "ScTiC(OH)(Se)",
+        "parent1": "Sc2C(OH)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Ti2C(Se)2",
+        "parent2_in_JMXDB": false,
+        "parent2_gs_E_eV": null,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "U5",
+        "formula": "ZrNbC(S)(Cl)",
+        "parent1": "Zr2C(S)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Nb2C(Cl)2",
+        "parent2_in_JMXDB": true,
+        "parent2_gs_E_eV": -39.4463,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "U6",
+        "formula": "ZrNbC(Se)(S)",
+        "parent1": "Zr2C(Se)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Nb2C(S)2",
+        "parent2_in_JMXDB": true,
+        "parent2_gs_E_eV": -43.6662,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "M1",
+        "formula": "ZrCrC(OH)(OH)",
+        "parent1": "Zr2C(OH)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Cr2C(OH)2",
+        "parent2_in_JMXDB": true,
+        "parent2_gs_E_eV": -50.3138,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "M2",
+        "formula": "ZrCrN(OH)(S)",
+        "parent1": "Zr2N(OH)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "Cr2N(S)2",
+        "parent2_in_JMXDB": true,
+        "parent2_gs_E_eV": -39.0259,
+        "both_parents_in_JMXDB": false
+      },
+      {
+        "case": "M3",
+        "formula": "HfVN(OH)(OH)",
+        "parent1": "Hf2N(OH)2",
+        "parent1_in_JMXDB": false,
+        "parent1_gs_E_eV": null,
+        "parent2": "V2N(OH)2",
+        "parent2_in_JMXDB": true,
+        "parent2_gs_E_eV": -52.1479,
+        "both_parents_in_JMXDB": false
+      }
+    ],
+    "unseen9_note": "None of U1-U6/M1-M3 have BOTH homometallic symmetric parents in JMXDB v1.2 (because Zr2X(OH/S/Cl/Se)2, Hf2N(OH)2, Ti2C/N(OH/Se)2, Sc2C(OH)2 are unsampled in JMXDB; the single Zr2 parent in JMXDB is Zr2C(Br)2 or similar—and moreover U1-U6/M1-M3 DFT validation used ENCUT=520 eV + LDIPOL=.TRUE. vs JMXDB ENCUT=500 eV without LDIPOL, so energies across ENCUTs must not be subtracted)."
+  }
+}

@@ -5,23 +5,26 @@ type: software
 authors:
   - family-names: "Ruck"
 version: "1.3.0"
-date-released: "2026-09-16"
+date-released: "2026-12-07"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/Ruckker/Ruck-NFE-MXene-Studio"
 abstract: >-
   An auditable forward-inverse materials-learning framework for nearly free
-  electron states in MXenes. The software constructs physics-factorized
-  pseudo-labels from converged VASP calculations, predicts calibrated NFE
-  classes and auxiliary electronic observables with a periodic equivariant
-  graph network, generates target-conditioned surface structures with flow
-  matching, and applies topology, manifold, CHGNet, OOD, and duplicate gates
-  before candidates enter a density-functional-theory validation queue.
+  electron (NFE) states in Janus MXenes (JMXDB v1.2, 12,825 unique monolayers).
+  The repository provides VASP high-throughput curation and C2x deduplication
+  tools, the compact O(3)-equivariant multi-task network NFE-SVNet (192s/64v),
+  Gram-SVD subspace and adaptive split-conformal UQ audits, surface-constrained
+  conditional flow matching (SurfaceAwareTemplateFlow) with CHGNet pre-relaxation
+  and compositional lattice-scaling baselines, VASP OPTCELL/dipole/HSE06/SOC
+  validation templates, and the NFE MXene Studio Windows desktop utility.
 keywords:
-  - MXene
+  - Janus MXene
   - nearly free electron state
+  - 2D electride
   - materials informatics
   - equivariant graph neural network
   - conditional flow matching
+  - conformal uncertainty quantification
   - inverse materials design
   - density functional theory
   - CHGNet

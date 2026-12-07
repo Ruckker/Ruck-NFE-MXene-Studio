@@ -1,6 +1,6 @@
 # NFE MXene Studio
 
-> Source update (2026-09-18): current code and project records are synchronized here. Published binary/model assets remain at version 1.0; see [download status](docs/DOWNLOADS.md).
+> **Repository update (2026-12-07)**: Synchronized JMXDB v1.2 curation code (`12,825` unique Janus MXenes, `124` columns), strictly $\mathrm{E}(3)$-invariant `NFE-SVNet (192s/64v)` target schema & training config, reusable Gram-SVD / GPU-efficiency / adaptive-conformal / lattice-baseline audit scripts, VASP `OPTCELL` & multi-physics validation templates, sanitized v1.2 benchmark/DFT metadata, and a step-by-step [`Learning Guide`](docs/LEARNING_GUIDE.md). Large binary/model/dataset archives remain outside Git history (published via Releases / Zenodo upon archival; see [`docs/DOWNLOADS.md`](docs/DOWNLOADS.md)), and unpublished manuscript drafts/figures are excluded.
 
 
 > 面向近自由电子态（Nearly Free Electron, NFE）MXene 的数据构建、性质预测、条件晶体生成、物理筛选与 Windows 可视化工具链。  
@@ -192,7 +192,31 @@ isotropy 分量在 v1.0 表中几乎是常数，真正区分档位的是投影�
 not experimental ground truth. Use predictions to prioritize candidates and
 verify final claims with converged DFT/VASP calculations.
 
-## 数据与最终指标 / Dataset and final metrics
+## JMXDB v1.2、NFE-SVNet 与第一性原理闭环亮点 / JMXDB v1.2 & NFE-SVNet Highlights (2026-12)
+
+> 想系统学习本项目的物理建模、等变图网络、子空间 SVD、流匹配逆向设计与 VASP 验证全链路，请先看 [**分步学习导读 / Step-by-Step Learning Guide**](docs/LEARNING_GUIDE.md)。
+
+在早期 1.0–1.3.0 工程交付（15,206 行 `nfe-v1.1` 表与桌面工具）基础上，仓库已同步最新的去重数据库 **JMXDB v1.2**、严格 $\mathrm{E}(3)$ 不变多任务 **NFE-SVNet (192s/64v)** 协议、五随机种子 FP32 全套基准与 111 项扩展第一性原理验证记录（全部精简 JSON 汇总见 [`models/metadata/v1_2/`](models/metadata/v1_2/)）：
+
+1. **去重 JMXDB v1.2 与三条物理设计规律（[`data_tools/curate_jmxdb_v1_2.py`](data_tools/curate_jmxdb_v1_2.py)）**
+   - 移除 2,381 对 $C_{2x}$（$180^\circ$ 翻转）等价重复并从 3D 结构核验真实 $T_{\mathrm{fcc}}/T_{\mathrm{hcp}}$ 堆垛，得到 **12,825 个唯一原胞单层、124 列特征**，按无序化学键划分 **2,081 个互斥化学组**（train `10,297` / val `1,266` / test `1,262`）。
+   - **规律 1（单侧 OH/$T$ 偶极激活）**：OH/$T$ 高 NFE 占比 65.2%（占全库高 NFE 样本的 89.7%），非 OH 体系仅 0.053%（5/9,400），证实单侧羟基化即可维持真空电子态。
+   - **规律 2（Hollow 堆垛调控）**：64.7% 的含 OH 多堆垛组成仅改变 $T_{\mathrm{fcc}}/T_{\mathrm{hcp}}$ 即可切换 NFE 档位；能量基态 $T_{\mathrm{fcc}}\text{--}T_{\mathrm{fcc}}$ 同时最大化高 NFE 出现率（OH/$T$ 中 74.7% vs 55.8%）。
+   - **规律 3（磁性 $3d$ 体系 Stoner 交换清带）**：Cr/V 自旋极化将竞争 $d$ 能带移离 $E_{\mathrm{F}}$，固定配对下含 OH 体系高 NFE 占比中位提升 +22.5 个百分点（Wilcoxon $p = 5.5 \times 10^{-6}$）。
+
+2. **五随机种子 FP32 基准、PaiNN 对照与 64 向量子空间秩（[`nfe_svnet_v1_2.yaml`](training/configs/nfe_svnet_v1_2.yaml)）**
+   - 在 1,262 个去重测试单层（207 个未见化学组，seeds 2027–2031，FP32+TF32）上，**NFE-SVNet (192s/64v)** 联合 10 项严格 $\mathrm{E}(3)$ 不变目标与节点自监督（15% 原子掩码 + 3D 坐标去噪）：单种子 Macro F1 **0.796 ± 0.013**、Score MAE **0.0351 ± 0.0009**、Macro AP **0.854**、Macro AUC **0.959**（显著优于 CGCNN/SchNet/ALIGNN/M3GNet 两头基线）；五随机种子集成达 Macro F1 **0.817**、Score MAE **0.0334**（$R^2 = 0.854$）、Top-5%/10% 筛选精度 **95.2%**（4.97× 富集）。
+   - 与同监督 192 向量 **PaiNN** 互补：NFE-SVNet 在少数类 Low-NFE F1（0.652 vs 0.587）、Macro F1（0.817 vs 0.797）、校准 ECE（0.0170 vs 0.0224）与跨种子稳定性（MAE 标准差缩小 2.8 倍）占优；无正则 PaiNN 保留略高的同家族堆垛相关性 $r_{\mathrm{stack}}$（0.605 vs 0.551）与集成 MAE（0.0324 vs 0.0334）。
+   - **Gram-SVD 有效秩与 GPU 效率（[`analyze_vector_subspace_svd.py`](training/audits/analyze_vector_subspace_svd.py)、[`profile_gpu_efficiency.py`](training/audits/profile_gpu_efficiency.py)）**：无约束 192v 网络在极性 $C_{3v}$ 二维片层上的通道 Gram 有效秩第 6 层仅 **38.3 ± 5.4**；推理时投影至前 64 维训练基保留 **96.6%** 类别一致率（Macro F1 0.776 vs 0.777，随机 64 维跌至 0.288）。将通道数从 192 压缩至 64，在 RTX 4070 SUPER（batch 96）上同实现时延降低 **51.3%**（152.8 → 74.4 ms）、前向显存降低 **52.9%**（相对 SchNetPack PaiNN 时延 −50.6%、显存 **−77.2%**）。
+
+3. **受约束逆向设计、自适应共形 UQ 与 10+111 项偶极修正 DFT 验证**
+   - 在 149 个测试目标（447 候选）上，`SurfaceAwareTemplateFlow + 流形投影` 将 CHGNet 弛豫前最大力降低 **28.5%**（2.315 → 1.655 eV/Å）并消除 >1.0 Å ODE 漂移；我们也如实提供更紧的显式晶格缩放（`Comp.-a MLP` 0.66% 晶格误差）与固定 $c$ 轴 `XY-Cell CHGNet` 对照脚本（[`benchmark_generator_lattice_baselines.py`](training/audits/benchmark_generator_lattice_baselines.py)）。
+   - 自适应分裂共形区间（[`adaptive_conformal_uq.py`](training/audits/adaptive_conformal_uq.py)）将高不确定性三分位测试覆盖率由 86.9% 提升至 **93.3%**，并覆盖全部 9 个未见金属对 DFT 验证体系（U1–U6、M1–M3，9/9 档位完全匹配，10/10 含参考 $\mathrm{Nb_2C(OH)_2}$）。
+   - 实空间 $\Gamma$ 点 `PARCHG` 与 111 项扩展验证（偶极修正、HSE06、重 $5d$ SOC Rashba、$2\times 1$ FM/AFM + DFT+$U$、36 堆垛多晶型与 $\Gamma$ 声子）证实：不对称 OH/$T$ 单层将 **99.6–99.9%** 真空 NFE 电子密度局域于单一 OH 侧；形式 $d^0$ 的 $\mathrm{TiScC(OH)Se}$ (U4) 在 HSE06 下呈现自掺杂极性半金属重构；重 $5d$ $\mathrm{ZrTaC(OH)Cl}$ (U2/U2-GS) 展现可控真空–$5d$ 杂化 Rashba 劈裂（$\alpha_R = 0.087\text{--}0.161\text{ eV \AA}$）；铁磁基态 $\mathrm{ZrCrN(OH)S}$ (M2) 在 $E_{\mathrm{F}}$ 上方呈现显著自旋不对称输运窗口。相关 VASP 模板见 [`vasp_input_sh/validation_templates/`](vasp_input_sh/validation_templates/)。
+
+---
+
+## 数据与最终指标（1.0–1.3.0 发布线留档）/ Legacy 1.0–1.3.0 Release Metrics
 
 - 清洗结构 / clean structures: **15,206**
 - 脏数据结构 / quarantined structures: **72**
@@ -303,20 +327,23 @@ flowchart LR
 
 ```text
 NFE-MXene-Studio/
-├─ src/nfe_model/                 # 核心图网络、预测器、流生成器与筛选
+├─ src/nfe_model/                 # 核心等变图网络（NFE-SVNet）、预测器（v1.1/v1.2）、流生成器与物理筛选
 ├─ training/
 │  ├─ entrypoints/                # 训练、预测、manifold generator 生成、穷举筛选入口
-│  ├─ configs/                    # 1.0 复现配置、v1.1 推荐配置、表面生成和流形生成配置
+│  ├─ configs/                    # nfe_svnet_v1_2.yaml（推荐）、v1.1 / 1.0 与表面流配置
 │  ├─ baselines/                  # 组成基线（规则 / 逻辑回归 / MLP）
-│  └─ audits/                     # 环境、表面、生成结果审计、多 seed 汇总、生成器回测
-├─ data_tools/                    # VASP → 数据集
-├─ data/                          # 数据说明；完整数据解压至 data/full
-├─ models/                        # 模型卡和小型元数据
+│  └─ audits/                     # Gram-SVD 秩、自适应共形 UQ、GPU 效率、晶格基线与消融审计脚本
+├─ data_tools/                    # VASP → 数据集提取（build_nfe_dataset.py）与 JMXDB v1.2 去重整理（curate_jmxdb_v1_2.py）
+├─ data/                          # 124 字段数据字典与说明；完整数据解压至 data/full_v1_1 / data/full_v1_2
+├─ models/
+│  ├─ MODEL_CARD.md               # 模型卡与使用边界
+│  └─ metadata/v1_2/              # JMXDB v1.2、5-seed FP32 基准、Gram-SVD、GPU、生成器与 DFT 验证 JSON 汇总
 ├─ app/windows/                   # Windows GUI 与 PyInstaller 构建源码
 ├─ examples/structures/           # low/medium/high 与 POSCAR 样例
-├─ tests/                         # 服务器与 Windows 预览测试
+├─ tests/                         # 不变性、提取器、v1.2 整理/SVD/UQ、MXene 校验与 Windows 预览单元测试
 ├─ environment/                   # 训练/Windows 依赖与服务器环境快照
-├─ docs/                          # 教程、技术栈、复现、FAQ
+├─ docs/                          # 分步学习指南（LEARNING_GUIDE.md）、架构、数据、训练、复现、下载与 FAQ
+├─ vasp_input_sh/                 # Slurm 高通量脚本、OPTCELL 补丁说明与多物理验证 INCAR 模板
 ├─ scripts/                       # 发行资产安装与打包工具
 └─ release_assets/
    ├─ server/                     # 服务器归档索引、manifest 与 SHA256
@@ -425,24 +452,27 @@ torchrun --standalone --nproc-per-node=4 \
 
 ## 学习顺序 / Suggested learning path
 
-1. [`docs/DATASET.md`](docs/DATASET.md)：先理解 NFE 伪标签和数据质量。
-2. [`src/nfe_model/data.py`](src/nfe_model/data.py)：理解周期图与目标。
-3. [`src/nfe_model/model.py`](src/nfe_model/model.py)：理解预测器。
-4. [`src/nfe_model/time_embedding.py`](src/nfe_model/time_embedding.py)：理解最终流模型的时间条件。
-5. [`src/nfe_model/surface_generator.py`](src/nfe_model/surface_generator.py) 与
-   [`src/nfe_model/surface_geometry.py`](src/nfe_model/surface_geometry.py)：理解表面约束。
-6. [`src/nfe_model/manifold_generation.py`](src/nfe_model/manifold_generation.py)：理解最终流形修正。
-7. [`app/windows/nfe_mxene_studio/`](app/windows/nfe_mxene_studio/)：理解桌面封装。
+推荐先从系统导读开始：**[`docs/LEARNING_GUIDE.md`](docs/LEARNING_GUIDE.md)**，然后按以下源码顺序深入：
 
-每个 Python 文件顶部包含中文/英文职责、输入、输出、关键约束、主要 API、作者和
-该源文件的生成时间；顶层类与函数前也有双语导航注释。
+1. [`vasp_input_sh/README.md`](vasp_input_sh/README.md) 与 [`docs/DATASET.md`](docs/DATASET.md)：理解二维 MXene NFE 物理、VASP `OPTCELL`/偶极修正设置、伪标签与 JMXDB v1.2 去重。
+2. [`data_tools/curate_jmxdb_v1_2.py`](data_tools/curate_jmxdb_v1_2.py) 与 [`src/nfe_model/canonical.py`](src/nfe_model/canonical.py)：理解 $C_{2x}$ 翻转去重、3D hollow 堆垛核验与周期输入规范化。
+3. [`src/nfe_model/data.py`](src/nfe_model/data.py) 与 [`src/nfe_model/model.py`](src/nfe_model/model.py)：理解完整壳层周期图、10 项严格 $\mathrm{E}(3)$ 不变目标与 NFE-SVNet (192s/64v) 等变消息传递。
+4. [`training/audits/analyze_vector_subspace_svd.py`](training/audits/analyze_vector_subspace_svd.py) 与 [`training/audits/profile_gpu_efficiency.py`](training/audits/profile_gpu_efficiency.py)：理解 64 向量通道的低秩几何机理与 GPU 效率。
+5. [`src/nfe_model/surface_generator.py`](src/nfe_model/surface_generator.py)、[`src/nfe_model/manifold_generation.py`](src/nfe_model/manifold_generation.py) 与 [`training/audits/benchmark_generator_lattice_baselines.py`](training/audits/benchmark_generator_lattice_baselines.py)：理解表面流匹配、流形投影与成分晶格缩放基线。
+6. [`training/audits/adaptive_conformal_uq.py`](training/audits/adaptive_conformal_uq.py)：理解多随机种子自适应分裂共形不确定性量化。
+7. [`app/windows/nfe_mxene_studio/`](app/windows/nfe_mxene_studio/)：理解桌面端封装与交互三维预览。
+
+每个 Python 文件顶部包含中文/英文职责、输入、输出、关键约束、主要 API 与作者信息；顶层类与函数前也有双语导航注释。
 
 ## 归档、许可与引用 / Archives, license, and citation
 
 - 大型数据、模型、环境和 Windows 程序：
   [`docs/DOWNLOADS.md`](docs/DOWNLOADS.md)
-- 所有服务器 ZIP 的 SHA256：
+- 服务器归档 SHA256（1.3.0 / 1.0）：
+  [`release_assets/server/nfe_server_archives_1.3.0.sha256`](release_assets/server/nfe_server_archives_1.3.0.sha256) /
   [`release_assets/server/nfe_server_archives_1.0.sha256`](release_assets/server/nfe_server_archives_1.0.sha256)
+- JMXDB v1.2 基准与 DFT 验证精简 JSON 汇总：
+  [`models/metadata/v1_2/`](models/metadata/v1_2/)
 - 模型使用注意事项：[`models/MODEL_CARD.md`](models/MODEL_CARD.md)
 - 贡献指南：[`CONTRIBUTING.md`](CONTRIBUTING.md)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)

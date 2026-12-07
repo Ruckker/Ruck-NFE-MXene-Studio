@@ -1,0 +1,24 @@
+# Zone-center Gamma-point finite-difference optical phonon verification (12x12x1 k-mesh)
+SYSTEM = Janus_MXene_Gamma_Phonon
+ISTART = 0
+ICHARG = 2
+ENCUT  = 520
+PREC   = Accurate
+ALGO   = Normal
+EDIFF  = 1E-7
+NELM   = 200
+NSW    = 1
+IBRION = 5
+NFREE  = 2
+POTIM  = 0.015
+ISMEAR = 0
+SIGMA  = 0.05
+ISPIN  = 2
+IVDW   = 11
+LREAL  = .FALSE.
+ADDGRID = .TRUE.
+IDIPOL = 3
+LDIPOL = .TRUE.
+DIPOL  = 0.5 0.5 0.5
+LWAVE  = .FALSE.
+LCHARG = .FALSE.

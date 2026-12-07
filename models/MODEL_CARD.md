@@ -181,6 +181,15 @@ physics-gated workflow**，而非新的通用 GNN、通用流模型或通用原�
 - 回测与严格生成对比均未见退化：严格生成 12/12 对 11/12 组成功；
 - 模型归档 `nfe_server_models_1.3.0_20260916.zip` 取代 `nfe_server_models_1.1.0_20260915.zip`。
 
+## 2026-12 JMXDB v1.2 五随机种子 FP32 基准摘要 / JMXDB v1.2 Five-Seed FP32 Summary
+
+在去重 **JMXDB v1.2**（12,825 唯一单层，测试集 1,262 条 / 207 未见化学组，10 项严格 $\mathrm{E}(3)$ 不变目标，seeds 2027–2031，FP32+TF32，样本标准差 $\mathrm{ddof}=1$）上，**NFE-SVNet (192s/64v)** 的基准表现（详见 [`metadata/v1_2/benchmark_and_ablation_v1_2.json`](metadata/v1_2/benchmark_and_ablation_v1_2.json)）：
+
+- **单种子均值 ± s.d.**：Macro F1 `0.7961 ± 0.0134`、Score MAE `0.0351 ± 0.0009`、Macro AP `0.8542 ± 0.0095`、Macro AUC `0.9594 ± 0.0038`、High AP `0.9056 ± 0.0151`、EF@5% `4.95 ± 0.04`。
+- **五随机种子集成**：Macro F1 `0.8169`、Score MAE `0.0334`（$R^2 = 0.854$）、Macro AP `0.8716`、Macro AUC `0.9652`、High AP `0.9143`、Top-5%/10% 精度 `95.2%`（EF@5% `4.97`）、High 召回 `97.1%`、高/低档零互误；磁性与非磁单层 Score MAE 几乎一致（`0.0335` vs `0.0334`）。
+- **10 项 $\mathrm{E}(3)$ 不变多任务分层**：表面电荷比例（$R^2 = 0.986$）、$\mathrm{ELF}_{\min}$（0.948）与平真空功函（0.935，$n=246$）迁移最好；$P_b$（0.786）、NFE 分数（0.854）、总磁矩 $|M|$（0.694）与 $\mathrm{ELF}_{\max}$（0.614）稳健泛化；单能带 $\Gamma$ 极值（$\Delta E_\Gamma$、重尾 $m^*$）与 $\mathrm{DOS}(E_{\mathrm{F}})$ 受能带交叉不连续性限制。
+- **自适应分裂共形 UQ**：$\epsilon = 0.015$、$q_{0.90} = 2.5386$，测试集总体覆盖率 89.2%（中位半宽 ±0.0701），高不确定性三分位覆盖率由 86.9% 提升至 93.3%，并 9/9 覆盖未见金属对 DFT 验证体系（自动放宽极性重构边界体系 U4 半宽至 ±0.1061）。
+
 ## 正确解释 / Correct interpretation
 
 “high 概率 0.9”表示模型在其训练分布和伪标签体系下更像 high，不表示 90% 的实验成功率。

@@ -37,6 +37,7 @@ from .data import (
     inverse_target,
     move_batch,
     structure_to_graph,
+    target_specs_from_checkpoint,
     torch_load_compat,
 )
 from .model import PeriodicNFEModel, enable_mc_dropout
@@ -85,12 +86,13 @@ def prediction_batch(
 def physical_regression(
     normalized: np.ndarray, checkpoint: dict[str, Any]
 ) -> np.ndarray:
+    target_specs = target_specs_from_checkpoint(checkpoint)
     normalizers = checkpoint["normalizers"]
     median = normalizers["target_median"].cpu().numpy()
     scale = normalizers["target_scale"].cpu().numpy()
     transformed = normalized * scale + median
     result = np.zeros_like(transformed)
-    for index, spec in enumerate(REGRESSION_TARGETS):
+    for index, spec in enumerate(target_specs):
         result[:, index] = inverse_target(transformed[:, index], spec.transform)
     return result
 
@@ -192,6 +194,9 @@ def infer_chunk(
         np.mean([float(ckpt.get("high_probability_threshold", 0.5)) for _, ckpt in models])
     )
 
+    target_specs = (
+        target_specs_from_checkpoint(models[0][1]) if models else REGRESSION_TARGETS
+    )
     rows: list[dict[str, Any]] = []
     for index, graph in enumerate(graphs):
         probs = probability_mean[index]
@@ -243,7 +248,7 @@ def infer_chunk(
                 )
             ),
         }
-        for target_index, spec in enumerate(REGRESSION_TARGETS[1:], start=1):
+        for target_index, spec in enumerate(target_specs[1:], start=1):
             row[f"Predicted_{spec.name}"] = float(
                 regression_mean[index, target_index]
             )
@@ -331,6 +336,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         graph["file_path"] = str(path)
         graphs.append(graph)
+    target_specs = (
+        target_specs_from_checkpoint(models[0][1]) if models else REGRESSION_TARGETS
+    )
     rows: list[dict[str, Any]] = []
     for start in range(0, len(graphs), args.batch_size):
         rows.extend(

@@ -1,7 +1,7 @@
-# 118 字段字典 / 118-Column Data Dictionary
+# 118 → 124 字段字典 / 118–124 Column Data Dictionary
 
 作者 / Author: Ruck  
-生成时间 / Generated: 2026-07-30
+更新时间 / Updated: 2026-12-07（在 v1.1 118 字段基础上追加 JMXDB v1.2 第 119–124 项严格 E(3) 不变字段）
 
 布尔字段可由 CSV 解析为 bool；空值表示源文件缺失、该物理量不适用或解析失败。
 Boolean fields may be parsed as bool. Missing values mean unavailable,
@@ -136,5 +136,17 @@ inapplicable, or failed-to-parse source information.
 | `Extraction_UTC` | 抽取时间 |
 | `File_Path` / dirty 中的 `Dirty_File_Path` | 复制后的训练/脏结构路径 |
 
-注意：主表共 118 列，最后一项在主表为 `File_Path`；`dirty_manifest.csv` 使用
-`Dirty_File_Path` 替代它，因此同样是 118 列。
+注意：原始 `nfe-v1.0` / `nfe-v1.1` 主表共 118 列，最后一项为 `File_Path`（`dirty_manifest.csv` 使用 `Dirty_File_Path`）。
+
+## J. JMXDB v1.2 追加的严格 E(3) / 翻转不变字段（119–124）
+
+由 [`data_tools/curate_jmxdb_v1_2.py`](../data_tools/curate_jmxdb_v1_2.py) 自动生成（去重后共 12,825 条唯一单层 × 124 列）：
+
+| 字段 | 单位 | 含义 / Meaning |
+|---|---|---|
+| `ELF_Surface_Max` | — | $\max(\mathrm{ELF}_{\mathrm{top}}, \mathrm{ELF}_{\mathrm{bot}})$，面无序表面 ELF 上界（翻转不变） |
+| `ELF_Surface_Min` | — | $\min(\mathrm{ELF}_{\mathrm{top}}, \mathrm{ELF}_{\mathrm{bot}})$，面无序表面 ELF 下界（翻转不变） |
+| `ELF_Surface_Mean` | — | 两表面近表层（1.5–4.5 Å）ELF 均值 |
+| `ELF_Surface_AbsDiff` | — | $|\mathrm{ELF}_{\mathrm{top}} - \mathrm{ELF}_{\mathrm{bot}}|$，上下表面 ELF 绝对差 |
+| `Abs_Total_Mag_muB` | $\mu_{\mathrm{B}}$ | $|M|$，单胞总磁矩绝对值（在 v1.2 多任务中取代金属涂抹伪带隙） |
+| `Abs_Vacuum_Asymmetry_eV` | eV | $|\Delta V_{\mathrm{vac}}|$，未修正周期真空势阶绝对值 |

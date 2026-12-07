@@ -1,0 +1,20 @@
+# Gamma-point band-decomposed partial charge density (PARCHG) for real-space NFE check
+# Restart from converged dipole-corrected static WAVECAR; set IBAND to the target NFE band index.
+SYSTEM = Janus_MXene_PARCHG_Gamma
+ISTART = 1
+ICHARG = 1
+ENCUT  = 520
+PREC   = Accurate
+NBANDS = 65
+ISPIN  = 2
+LREAL  = .FALSE.
+IDIPOL = 3
+LDIPOL = .TRUE.
+DIPOL  = 0.5 0.5 0.5
+LPARD  = .TRUE.
+LSEPB  = .TRUE.
+LSEPK  = .TRUE.
+KPUSE  = 1
+IBAND  = 23
+LWAVE  = .FALSE.
+LCHARG = .FALSE.

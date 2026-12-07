@@ -41,9 +41,11 @@ from .data import (
     INDEX_TO_LABEL,
     REGRESSION_TARGETS,
     NFEDataset,
+    TargetSpec,
     assert_disjoint_split_groups,
     class_weights,
     collate_graphs,
+    get_regression_targets,
     inverse_target,
     load_or_build_cache,
     move_batch,
@@ -270,6 +272,7 @@ def evaluate(
     *,
     primary_task: str = "three_class",
     high_threshold: float = 0.5,
+    target_specs: Sequence[TargetSpec] = REGRESSION_TARGETS,
 ) -> tuple[dict[str, float], dict[str, np.ndarray]]:
     model.eval()
     logits_list, mean_list, target_list, mask_list, label_list = [], [], [], [], []
@@ -306,7 +309,7 @@ def evaluate(
     target_transformed = payload["target_normalized"] * scale + median
     prediction = np.zeros_like(pred_transformed)
     target = np.zeros_like(target_transformed)
-    for index, spec in enumerate(REGRESSION_TARGETS):
+    for index, spec in enumerate(target_specs):
         prediction[:, index] = inverse_target(
             pred_transformed[:, index], spec.transform
         )
@@ -321,7 +324,7 @@ def evaluate(
             prediction,
             target,
             payload["mask"],
-            [spec.name for spec in REGRESSION_TARGETS],
+            [spec.name for spec in target_specs],
         )
     )
     metrics["evaluated_samples"] = float(len(payload["labels"]))
@@ -399,6 +402,7 @@ def checkpoint_payload(
     scheduler: torch.optim.lr_scheduler.LRScheduler | None = None,
     scaler: Any | None = None,
     early_stopping: EarlyStopping | None = None,
+    target_specs: Sequence[TargetSpec] = REGRESSION_TARGETS,
 ) -> dict[str, Any]:
     payload = {
         "format": "nfe-mxene-predictor-1.0",
@@ -406,7 +410,7 @@ def checkpoint_payload(
         "model_config": model.config,
         "config": config,
         "normalizers": {key: value.cpu() for key, value in normalizers.items()},
-        "target_specs": [spec.__dict__ for spec in REGRESSION_TARGETS],
+        "target_specs": [spec.__dict__ for spec in target_specs],
         "label_map": INDEX_TO_LABEL,
         "epoch": epoch,
         "metrics": metrics,
@@ -479,6 +483,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     data_config = config["data"]
     train_config = config["training"]
     loss_config = config["loss"]
+    target_schema = str(data_config.get("target_schema", "v1_1"))
+    target_specs = get_regression_targets(target_schema)
     checkpoint_dir = Path(train_config["checkpoint_dir"])
     if is_main_process():
         checkpoint_dir.mkdir(parents=True, exist_ok=True)
@@ -491,6 +497,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             rebuild=bool(args.rebuild_cache or data_config.get("rebuild_cache", False)),
             canonicalize=bool(data_config.get("canonicalize", False)),
             complete_shells=bool(data_config.get("complete_shells", False)),
+            target_schema=target_schema,
         )
     barrier()
     cache = torch_load_compat(data_config["cache"])
@@ -533,7 +540,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     test_loader, _ = make_loader(test_dataset, shuffle=False, **loader_kwargs)
 
     model = PeriodicNFEModel(
-        **config["model"], num_regression_targets=len(REGRESSION_TARGETS)
+        **config["model"], num_regression_targets=len(target_specs)
     ).to(device)
     raw_model = model
     if args.resume:
@@ -577,7 +584,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             float(loss_config["score_weight"])
             if index == 0
             else (1.0 if spec.main else float(loss_config["auxiliary_weight"]))
-            for index, spec in enumerate(REGRESSION_TARGETS)
+            for index, spec in enumerate(target_specs)
         ],
         device=device,
     )
@@ -706,6 +713,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             normalizers,
             amp,
             primary_task=primary_task,
+            target_specs=target_specs,
         )
         improved = False
         if is_main_process():
@@ -740,6 +748,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         scheduler=scheduler,
                         scaler=scaler,
                         early_stopping=early_stopping,
+                        target_specs=target_specs,
                     ),
                     best_path,
                 )
@@ -758,7 +767,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     best = torch_load_compat(best_path, map_location="cpu")
     raw_model.load_state_dict(best["model_state"])
     test_metrics, test_payload = evaluate(
-        train_module, test_loader, device, normalizers, amp, primary_task=primary_task
+        train_module,
+        test_loader,
+        device,
+        normalizers,
+        amp,
+        primary_task=primary_task,
+        target_specs=target_specs,
     )
     validation_metrics, validation_payload = evaluate(
         train_module,
@@ -767,6 +782,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         normalizers,
         amp,
         primary_task=primary_task,
+        target_specs=target_specs,
     )
     if is_main_process():
         embedding_stats = collect_embedding_bank(

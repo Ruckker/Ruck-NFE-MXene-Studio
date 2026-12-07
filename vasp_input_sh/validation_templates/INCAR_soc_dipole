@@ -1,0 +1,28 @@
+# Non-collinear spin-orbit coupling (SOC) with dipole correction for heavy-5d Rashba analysis
+# Run with vasp_ncl; crystal symmetry disabled (ISYM = 0); set SAXIS = 0 0 1 (or 1 0 0 for M3).
+SYSTEM = Janus_MXene_SOC_Dipole
+ISTART = 0
+ICHARG = 2
+ENCUT  = 520
+PREC   = Accurate
+ALGO   = Normal
+EDIFF  = 1E-7
+NELM   = 250
+NSW    = 0
+NBANDS = 130
+ISMEAR = 0
+SIGMA  = 0.05
+LSORBIT = .TRUE.
+LNONCOLLINEAR = .TRUE.
+ISYM   = 0
+SAXIS  = 0 0 1
+LASPH  = .TRUE.
+IVDW   = 11
+LORBIT = 11
+LREAL  = .FALSE.
+IDIPOL = 3
+LDIPOL = .TRUE.
+DIPOL  = 0.5 0.5 0.5
+LVHAR  = .TRUE.
+LCHARG = .TRUE.
+LWAVE  = .FALSE.

@@ -1,0 +1,26 @@
+# Dipole-corrected PBE+D3 static SCF (15x15x1 Gamma-centered k-mesh)
+SYSTEM = Janus_MXene_Dipole_Static
+ISTART = 0
+ICHARG = 2
+ENCUT  = 520
+PREC   = Accurate
+ALGO   = Normal
+EDIFF  = 1E-6
+NELM   = 200
+NSW    = 0
+IBRION = -1
+NBANDS = 65
+ISMEAR = 0
+SIGMA  = 0.05
+ISPIN  = 2
+IVDW   = 11
+LORBIT = 11
+LREAL  = .FALSE.
+IDIPOL = 3
+LDIPOL = .TRUE.
+DIPOL  = 0.5 0.5 0.5
+LVTOT  = .FALSE.
+LVHAR  = .TRUE.
+LELF   = .TRUE.
+LCHARG = .TRUE.
+LWAVE  = .TRUE.

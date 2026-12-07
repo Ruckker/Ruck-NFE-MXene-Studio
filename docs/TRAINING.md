@@ -46,6 +46,22 @@ PY
 以及数据表指向 `data/full_v1_1/`（nfe-v1.1 标签）和新的图缓存
 （`cache/nfe_graphs_v1_1_canonical.pt`）。
 
+### 推荐配置：`nfe_svnet_v1_2.yaml`（JMXDB v1.2 五随机种子 FP32 协议）
+
+面向去重 **JMXDB v1.2**（12,825 唯一单层，124 列）的推荐训练配置位于 [`training/configs/nfe_svnet_v1_2.yaml`](../training/configs/nfe_svnet_v1_2.yaml)：
+
+- `data.target_schema: v1_2`：启用 10 项严格 $\mathrm{E}(3)$ 不变回归目标（`Abs_Total_Mag_muB`、`ELF_Surface_Max`、`ELF_Surface_Min` 替换金属伪带隙与上下表面 ELF）；
+- `training.amp: false`、`learning_rate: 1e-4`：在单卡 FP32+TF32 下依次运行 5 个随机种子（`seed: 2027..2031`），显著缩小跨种子方差；
+- 配套审计脚本：[`analyze_vector_subspace_svd.py`](../training/audits/analyze_vector_subspace_svd.py)（Gram-SVD 子空间秩）、[`adaptive_conformal_uq.py`](../training/audits/adaptive_conformal_uq.py)（五随机种子自适应分裂共形 UQ）与 [`profile_gpu_efficiency.py`](../training/audits/profile_gpu_efficiency.py)（GPU 时延/显存剖面）。
+
+```bash
+python training/entrypoints/train.py \
+  --gpus 1 \
+  --task predictor \
+  --config training/configs/nfe_svnet_v1_2.yaml \
+  --rebuild-cache
+```
+
 1.1.0 的训练记录（2026-09-15，集群 GPU 节点单卡 RTX 3090，torch 2.6.0+cu118，
 `python -m nfe_model.train --config ... --rebuild-cache`，patience 35 早停）：
 

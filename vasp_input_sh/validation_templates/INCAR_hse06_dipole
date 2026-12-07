@@ -1,0 +1,27 @@
+# Static dipole-corrected HSE06 verification (6x6x1 Gamma-centered k-mesh)
+SYSTEM = Janus_MXene_HSE06_Dipole
+ISTART = 0
+ICHARG = 2
+ENCUT  = 500
+PREC   = Normal
+LHFCALC = .TRUE.
+HFSCREEN = 0.2
+AEXX   = 0.25
+ALGO   = All
+TIME   = 0.4
+PRECFOCK = Fast
+EDIFF  = 1E-6
+NELM   = 120
+NSW    = 0
+NBANDS = 65
+ISMEAR = 0
+SIGMA  = 0.05
+ISPIN  = 1
+LORBIT = 11
+LREAL  = .FALSE.
+IDIPOL = 3
+LDIPOL = .TRUE.
+DIPOL  = 0.5 0.5 0.5
+LVHAR  = .TRUE.
+LWAVE  = .FALSE.
+LCHARG = .FALSE.

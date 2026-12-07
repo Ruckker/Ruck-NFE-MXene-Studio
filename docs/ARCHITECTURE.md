@@ -79,6 +79,14 @@ Windows 程序导入结构时由 `backend.screen_input_paths` 调用 `src/nfe_mo
 
 消息传递保持旋转等变：标量不随旋转改变，向量通道随笛卡尔旋转同步变化。
 
+### 64 向量通道（192s/64v）低秩机理与 NFE-SVNet 设计（2026-12）
+
+在去重 JMXDB v1.2（12,825 单层，10 项严格 $\mathrm{E}(3)$ 不变目标）上，我们采用 6 层标量–向量等变主干 **NFE-SVNet（192 标量通道 / 64 向量通道）**，并在每条有向边 $(j \to i)$ 上以两端原子标量特征 $[s_j, s_i, \phi(d_{ij})]$ 共同调制方向门控，从而直接分辨不对称 Janus 上下表面与 $T_{\mathrm{fcc}}/T_{\mathrm{hcp}}$ hollow 堆垛差异。
+
+- **为什么 64 维向量足够？** 对无约束 192 向量网络执行五随机种子 $\mathrm{O}(3)$ 不变通道 Gram 矩阵 $G = \sum_i V_i V_i^\top$ 谱分解（[`training/audits/analyze_vector_subspace_svd.py`](../training/audits/analyze_vector_subspace_svd.py)）表明：由于极性 $C_{3v}$ 二维片层以法向表面偶极和三重 hollow 对称性为主，其 Shannon 有效秩从第 1 层 2.9 增长至第 6 层仅 **38.3 ± 5.4**（远低于 64）。推理时投影至训练集前 64 维奇异基可保持 **96.6%** 类别一致率与几乎不变的 Macro F1（0.776 vs 0.777；随机 64 维跌至 0.288）。
+- **效率收益**：在 RTX 4070 SUPER（batch 96，1,262 测试结构）上，将向量宽度从 192 压缩至 64 可使同实现前向时延降低 **51.3%**（152.8 → 74.4 ms）、前向显存降低 **52.9%**（249.7 → 117.5 MB）；相对 SchNetPack PaiNN (192v)，总时延降低 **50.6%**、显存降低 **77.2%**（详见 [`models/metadata/v1_2/svd_width_efficiency_v1_2.json`](../models/metadata/v1_2/svd_width_efficiency_v1_2.json)）。
+- **与 PaiNN 的互补性**：在相同 10 目标 + 节点自监督下，带 LayerNorm 与 Dropout 正则的 NFE-SVNet 提升了少数类 Low-NFE F1（0.652 vs 0.587）、Macro F1（0.817 vs 0.797）、概率校准 ECE 与跨种子稳定性；无正则 PaiNN 则保留略高的同家族堆垛相关性 $r_{\mathrm{stack}}$（0.605 vs 0.551）与集成 MAE（0.0324 vs 0.0334）。
+
 ## 生成状态 / Generator state
 
 每个生成样本包含：

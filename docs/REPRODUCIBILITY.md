@@ -89,6 +89,16 @@
 - `training/audits/plot_model_performance.py` 生成 `docs/images/` 下的预测器诊断图与生成器对比图，
   并把图中数值写入 `models/metadata/performance_figures.json`。
 
+## 2026-12 复核证据（JMXDB v1.2 五随机种子 FP32 基准与多物理 DFT 验证）/ v1.2 Re-verification
+
+全部精简结构化汇总均已随仓库归档于 [`models/metadata/v1_2/`](../models/metadata/v1_2/)：
+
+- **去重与 3D 堆垛核验**（`jmxdb_v1_2_summary.json`）：`15,206 → 12,825` 唯一单层（移除 2,381 对 $C_{2x}$ 翻转重复），2,081 个互斥化学组（10,297 / 1,266 / 1,262），零跨集泄漏，全部 12,825 个结构完成真实 3D 坐标 $T_{\mathrm{fcc}}/T_{\mathrm{hcp}}$ 核验。
+- **五随机种子 FP32 基准与消融**（`benchmark_and_ablation_v1_2.json`，seeds 2027–2031，样本标准差 $\mathrm{ddof}=1$）：覆盖 4 个组成/堆垛基线、4 个两头主流晶体 GNN（CGCNN/SchNet/ALIGNN/M3GNet）、8 组 NFE-SVNet/PaiNN 消融及成对 $t$ 检验、Holm–Bonferroni、精确符号翻转与 207 组簇自助法（2,000 次重采样）。
+- **对称性、Gram-SVD 与 GPU 效率**（`svd_width_efficiency_v1_2.json`）：标量 $\mathrm{E}(3)$ 不变性与去噪头 $\mathrm{O}(3)$ 等变性误差均 $< 6 \times 10^{-6}$；192v 通道 Gram 有效秩第 6 层 38.3 ± 5.4；RTX 4070 SUPER 3 次独立会话中位时延 74.4 ms（较 192v 降 51.3%，较 PaiNN 降 50.6%，显存降 77.2%）。
+- **生成器强几何对照与自适应共形 UQ**（`generator_and_uq_v1_2.json`）：149 目标（447 候选）上对比 `Template Direct`、`Flow + Projection`、`Comp.-a Ridge/MLP + CHGNet` 与 `XY-Cell CHGNet`；五随机种子自适应分裂共形（$\epsilon = 0.015$, $q_{0.90} = 2.5386$）将高不确定性三分位覆盖率从 86.9% 提升至 93.3%。
+- **第一性原理验证**（`dft_validation_summary_v1_2.json`）：10 个偶极修正 VASP 候选（9 个未见金属对 U1–U6、M1–M3 与参考 $\mathrm{Nb_2C(OH)_2}$）全部 10/10 匹配目标档位并落入 90% 共形区间，辅以 111 项扩展验证（真空高度收敛、24 个极性库样本偶极检验、HSE06、重 $5d$ SOC Rashba、$2\times 1$ FM/AFM + DFT+$U$、36 多晶型与 $\Gamma$ 声子）。
+
 ## 种子与确定性 / Seeds and determinism
 
 - NFE predictor seed 2027（发布检查点），复训对照 seed 2028、2029；

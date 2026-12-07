@@ -1,7 +1,7 @@
 # 下载与 GitHub Release 附件 / Downloads and GitHub Release Assets
 
 作者 / Author: Ruck  
-更新时间 / Updated: 2026-09-18
+更新时间 / Updated: 2026-12-07
 
 ## 重要说明 / Important note
 
@@ -21,9 +21,9 @@ checksums; large ZIP files are distributed from the Releases page.
 
 ## 当前公开状态 / Current publication status
 
-本次同步更新代码与项目文档。GitHub 当前已发布的 `release` 仍提供 1.0 二进制、数据与模型附件；1.3.0 及 nfe-v1.1 的本地归档尚未作为 Release 附件上传。下表中这些新归档标记为待发布，不能通过旧 Release 下载。论文与论文图表不包含在本次同步中。
+本次同步（2026-12-07）更新了 JMXDB v1.2 去重整理脚本、NFE-SVNet (192s/64v) 严格 $\mathrm{E}(3)$ 不变目标配置、Gram-SVD / 自适应共形 UQ / GPU 剖析 / 晶格基线审计脚本、VASP 多物理验证模板、精简 JSON 基准汇总（`models/metadata/v1_2/`）与学习导读。GitHub 当前已发布的 `release` 仍提供 1.0 二进制、数据与模型附件；完整的 JMXDB v1.2 数据集（12,825 唯一单层 + 原始结构）、五随机种子 FP32 检查点与全部 VASP 验证档案将在论文接收后通过 Zenodo 永久 DOI 统一归档发布。未发表论文手稿与出版大图不包含在本仓库中。
 
-This update publishes source code and project documentation. The existing GitHub release still contains version 1.0 assets; newer local archives are pending publication.
+This update (2026-12-07) synchronizes the JMXDB v1.2 curation script, strictly E(3)-invariant NFE-SVNet (192s/64v) configuration, reusable audit scripts (Gram-SVD, adaptive conformal UQ, GPU profiling, lattice-scaling baselines), VASP validation templates, lightweight v1.2 metadata summaries (`models/metadata/v1_2/`), and the bilingual Learning Guide. The existing GitHub Release still serves version 1.0 assets; full JMXDB v1.2 archives, five-seed FP32 checkpoints, and complete VASP validation data will be archived under a permanent Zenodo DOI upon publication. Unpublished manuscript files remain excluded.
 
 ## 直接下载 / Direct downloads
 

@@ -4,6 +4,7 @@ _staging/
 # Installed large release assets / 解压后的大体积发行资产
 data/full/
 data/full_v1_1/
+data/full_v1_2/
 models/server/
 models/server_v1_1/
 environment/server/

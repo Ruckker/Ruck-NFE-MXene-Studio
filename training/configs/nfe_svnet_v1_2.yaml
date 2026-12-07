@@ -1,0 +1,72 @@
+# 中文：NFE-SVNet (192s/64v) 在去重 JMXDB v1.2（12,825 唯一单层，10 项严格 E(3) 不变目标）
+#       上的 5-seed FP32+TF32 推荐训练配置（seeds 2027–2031）。
+# English: Recommended 5-seed FP32+TF32 training configuration for NFE-SVNet (192 scalar / 64 vector
+#          channels) on deduplicated JMXDB v1.2 (12,825 unique slabs, 10 strictly E(3)-invariant targets).
+# Author: Ruck
+# Updated: 2026-12-07
+#
+# 与 v1.1（nfe_predictor_v1_1.yaml）的关键升级 / Key upgrades over v1.1:
+# - data.target_schema: v1_2      使用 10 项严格 E(3)/翻转不变目标（以 Abs_Total_Mag_muB、
+#                                 ELF_Surface_Max、ELF_Surface_Min 替换金属伪带隙与上下表面 ELF）。
+# - data.table                    指向去重后的 JMXDB v1.2（12,825 唯一单层，124 列，无 C2x 翻转重复）。
+# - training.amp: false           使用 FP32 张量与累加（允许 TF32 矩阵乘）并配 lr=1e-4，
+#                                 在 5 个随机种子（2027–2031）上获得更低方差与更优少数类判别。
+seed: 2027
+
+data:
+  table: ../../data/full_v1_2/JMXDB_12825_v1.2.csv
+  root: ../../data/full_v1_1
+  cache: ../../cache/jmxdb_12825_v1_2_canonical.pt
+  target_schema: v1_2
+  radius: 6.0
+  max_neighbors: 36
+  canonicalize: true
+  complete_shells: true
+  rebuild_cache: false
+  max_cache_skip_fraction: 0.01
+  num_workers: 4
+  pin_memory: true
+
+model:
+  hidden_dim: 192
+  vector_dim: 64
+  num_layers: 6
+  num_rbf: 48
+  cutoff: 6.0
+  dropout: 0.12
+  max_atomic_number: 118
+  element_features: 14
+  global_features: 0
+
+training:
+  epochs: 220
+  pretrain_epochs: 35
+  batch_size_per_gpu: 96
+  grad_accum_steps: 1
+  learning_rate: 0.0001
+  min_learning_rate: 0.000005
+  weight_decay: 0.00001
+  warmup_epochs: 8
+  grad_clip: 5.0
+  amp: false
+  compile: false
+  early_stopping_patience: 35
+  primary_task: high_vs_rest
+  checkpoint_dir: runs/nfe_svnet_v1_2_seed2027
+  log_every: 25
+
+loss:
+  class_weight: 1.0
+  score_weight: 1.5
+  auxiliary_weight: 0.45
+  masked_atom_weight: 0.35
+  denoise_weight: 0.65
+  label_smoothing: 0.04
+  mask_probability: 0.15
+  coordinate_noise_min_A: 0.01
+  coordinate_noise_max_A: 0.15
+
+inference:
+  mc_samples: 30
+  confidence_level: 0.90
+  embedding_bank_size: 4096
